@@ -1,0 +1,24 @@
+:root {
+  /* Luxury Editorial Bhitarkanika Color System */
+  --color-forest: #153D2E;
+  --color-dark-green: #102B22;
+  --color-cream: #F6F4EC;
+  --color-olive: #71815B;
+  --color-gold: #C4A36A;
+  --color-white: #FFFFFF;
+
+  /* Semantic Assignments */
+  --bg-page: var(--color-cream);
+  --bg-dark: var(--color-dark-green);
+  --bg-accent: var(--color-forest);
+  --text-primary: var(--color-dark-green);
+  --text-muted: var(--color-olive);
+  --text-on-dark: var(--color-white);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, Cambria, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
