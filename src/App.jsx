@@ -8,6 +8,7 @@ import { DiscoverPage } from '@/pages/DiscoverPage';
 import { ExperiencesPage } from '@/pages/ExperiencesPage';
 import { GalleryPage } from '@/pages/GalleryPage';
 import { HomePage } from '@/pages/HomePage';
+import { HomestayPage } from '@/pages/HomestayPage';
 import { TravelGuidePage } from '@/pages/TravelGuidePage';
 import { WildlifePage } from '@/pages/WildlifePage';
 
@@ -18,6 +19,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/homestay" element={<HomestayPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/wildlife" element={<WildlifePage />} />
           <Route path="/experiences" element={<ExperiencesPage />} />

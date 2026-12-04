@@ -15,6 +15,7 @@ const STATIC_ROUTES = [
   { path: '/gallery', changefreq: 'monthly', priority: '0.8' },
   { path: '/blog', changefreq: 'weekly', priority: '0.8' },
   { path: '/travel-guide', changefreq: 'monthly', priority: '0.9' },
+  { path: '/homestay', changefreq: 'weekly', priority: '0.8' },
   { path: '/contact', changefreq: 'yearly', priority: '0.7' },
 ];
 

@@ -79,4 +79,12 @@ export const SEO_PAGES = {
     keywords:
       'Bhitarkanika contact, Bhitarkanika Mangroves Home Stay phone address, Dangamal Rajnagar Kendrapara',
   },
+  homestay: {
+    title: 'Bhitarkanika Mangroves Home Stay | Room Booking & Stay in Dangamal',
+    description:
+      'Book your forest-side stay at Bhitarkanika Mangroves Home Stay in Bankual, Dangamal — VIP Suite, AC Rooms, and Non-AC Rooms near Khola and Gupti safari gates.',
+    path: '/homestay',
+    keywords:
+      'Bhitarkanika Mangroves Home Stay, Bhitarkanika room booking, Dangamal homestay, hotel near Bhitarkanika National Park',
+  },
 };

@@ -155,9 +155,11 @@ export function NatureExperiencesSection() {
 
         {/* ROW 1: I Love Bhitarkanika Wide Left (8) + Olive Pointer Card & Framed Small Photo Right (4) */}
         <motion.div {...reveal(0.05)} className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <ScrollParallaxPhotoTile
+          <FixedParallaxPhotoTile
             photo={rowOne.featuredPhoto}
             sizes="(min-width: 1024px) 64vw, 100vw"
+            bgPosition="left center"
+            bgSize="68vw auto"
             className="lg:col-span-8 h-[300px] sm:h-[380px] lg:h-[450px]"
           />
 
