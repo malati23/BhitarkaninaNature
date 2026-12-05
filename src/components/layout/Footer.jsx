@@ -10,16 +10,20 @@ export function Footer() {
       <Container className="py-16 sm:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5 space-y-5">
-            <Link to="/" aria-label="Bhitarkanika Home">
-              <BrandMark isLight />
+            <Link to="/" aria-label="Bhitarkanika Nature Resort — Home" className="inline-block">
+              <img
+                src="/images/logo.jpg"
+                alt="Bhitarkanika Nature Resort"
+                className="h-16 sm:h-20 w-auto rounded-sm object-contain"
+              />
             </Link>
             <p className="max-w-md text-sm leading-[1.85] text-cream/75">
-              A dedicated nature and wildlife tourism guide to Bhitarkanika National Park — India’s
-              second-largest mangrove ecosystem across the Brahmani–Baitarani river delta in
-              Kendrapara, Odisha.
+              Bhitarkanika Nature Resort — a tranquil eco-luxury retreat in Bankual, Dangamal,
+              Kendrapara, Odisha, offering comfortable rooms, Swad Family Restaurant, and curated
+              sanctuary experiences.
             </p>
             <p className="text-[11px] uppercase tracking-[0.22em] text-gold-light">
-              Ramsar Wetland Site No. 1205 · Plastic-Free Sanctuary
+              Bankual, Dangamal · Kendrapara, Odisha
             </p>
           </div>
 
@@ -72,14 +76,9 @@ export function Footer() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light">
                 Featured Stay Partner
               </p>
-              <a
-                href="https://www.bhitarkanikamangroveshomestay.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-sm text-cream/85 underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold-light"
-              >
-                Bhitarkanika Mangroves Home Stay
-              </a>
+              <p className="text-sm font-medium text-cream/90">
+                Bhitarkanika Nature Resort
+              </p>
               <p className="text-xs text-cream/70">
                 Bankual, Dangamal, Rajnagar, Kendrapara, Odisha - 754248, India
               </p>
@@ -99,8 +98,18 @@ export function Footer() {
         </div>
 
         <div className="mt-14 border-t border-white/10 pt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-cream/60">
-          <p>© {new Date().getFullYear()} Bhitarkanika Nature &amp; Wildlife Tourism Guide.</p>
-          <p>Conservation-First Coastal Eco-Tourism · Odisha, India</p>
+          <p>© {new Date().getFullYear()} Bhitarkanika Nature Resort. All rights reserved.</p>
+          <p>
+            Developed by{' '}
+            <a
+              href="https://briskodetechnology.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold-light hover:underline"
+            >
+              Briskode Technology Pvt. Ltd.
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

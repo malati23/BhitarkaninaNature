@@ -26,6 +26,11 @@ export function ContactPage() {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
+    phone: '',
+    roomType: 'VIP Suite',
+    checkIn: '',
+    checkOut: '',
+    guests: '2',
     gate: 'Khola Entry Gate',
     season: 'October – March',
     message: '',
@@ -45,13 +50,8 @@ export function ContactPage() {
   const { hash } = useLocation();
 
   useEffect(() => {
-    if (hash === '#enquiry-form') {
-      const el = document.getElementById('enquiry-form');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-  }, [hash]);
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -265,6 +265,106 @@ export function ContactPage() {
                     </div>
                   </div>
 
+                  {/* Homestay Room Booking Options */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                      >
+                        Phone / WhatsApp
+                      </label>
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        value={formState.phone}
+                        onChange={handleChange}
+                        placeholder="+91 98765 43210"
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-room"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                      >
+                        Homestay Room Preference
+                      </label>
+                      <select
+                        id="contact-room"
+                        name="roomType"
+                        value={formState.roomType}
+                        onChange={handleChange}
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      >
+                        <option value="VIP Suite">VIP Suite (₹3,500 / night)</option>
+                        <option value="AC Room">AC Room (₹2,200 / night)</option>
+                        <option value="Non-AC Room">Non-AC Room (₹1,500 / night)</option>
+                        <option value="Day Visit Only">No Room Needed (Day Visit Only)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div>
+                      <label
+                        htmlFor="contact-checkin"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                      >
+                        Check-In Date
+                      </label>
+                      <input
+                        id="contact-checkin"
+                        name="checkIn"
+                        type="date"
+                        value={formState.checkIn}
+                        onChange={handleChange}
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-checkout"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                      >
+                        Check-Out Date
+                      </label>
+                      <input
+                        id="contact-checkout"
+                        name="checkOut"
+                        type="date"
+                        value={formState.checkOut}
+                        onChange={handleChange}
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-guests"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                      >
+                        Guests
+                      </label>
+                      <select
+                        id="contact-guests"
+                        name="guests"
+                        value={formState.guests}
+                        onChange={handleChange}
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      >
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5+">5+ Guests (Group)</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <div>
                     <label
                       htmlFor="contact-message"
@@ -295,113 +395,42 @@ export function ContactPage() {
         </Container>
       </section>
 
-      {/* Section 2: Featured Accommodation & Direct Contact — Bhitarkanika Mangroves Home Stay */}
-      <section
-        aria-labelledby="contact-homestay-heading"
-        className="bg-white py-20 sm:py-28 text-forest-dark border-t border-forest/10"
-      >
+      {/* Google Map — Location & Directions */}
+      <section className="py-16 md:py-24 bg-cream-light border-t border-olive/15">
         <Container>
-          <motion.div {...reveal(0)}>
-            <SectionHeading
-              headingId="contact-homestay-heading"
-              eyebrow="Verified Forest-Side Accommodation"
-              title="Bhitarkanika Mangroves Home Stay"
-              subtitle="Located in Bankual, Dangamal — a peaceful base close to the sanctuary core for early morning boat safaris, local Odia home-cooked meals, and guided delta visits."
-              className="mb-12 sm:mb-14"
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-olive">
+                Sanctuary Location
+              </p>
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-forest-dark">
+                Find Us in Bhitarkanika
+              </h2>
+              <p className="mt-2 text-sm text-forest-dark/75 max-w-xl">
+                Bankual, Dangamal · Rajnagar, Kendrapara, Odisha 754248 — minutes from the
+                Bhitarkanika National Park entry gate and boat safari jetty.
+              </p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Bhitarkanika+Mangroves+Home+Stay+Bankual+Dangamal+Odisha+754248"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 self-start sm:self-auto border border-forest-dark/25 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest-dark transition-colors hover:bg-forest-dark hover:text-cream"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="overflow-hidden border border-olive/20 bg-white shadow-sm">
+            <iframe
+              title="Bhitarkanika Mangroves Home Stay Location Map"
+              src="https://maps.google.com/maps?q=Bhitarkanika%20Mangroves%20Home%20Stay,%20Bankual,%20Dangamal,%20Odisha%20754248&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              className="h-[340px] sm:h-[420px] lg:h-[460px] w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
             />
-          </motion.div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Direct Contact & Verified Facilities */}
-            <motion.div
-              {...reveal(0.06)}
-              className="lg:col-span-6 bg-forest text-white p-8 sm:p-10 flex flex-col justify-between"
-            >
-              <div className="space-y-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light">
-                  Direct Stay Contact · Bankual, Dangamal
-                </p>
-
-                <div className="space-y-4 text-sm text-cream/90">
-                  <div className="flex items-start gap-3.5">
-                    <MapPin className="h-4 w-4 text-gold shrink-0 mt-1" aria-hidden="true" />
-                    <span>Bankual, Dangamal, Rajnagar, Kendrapara, Odisha - 754248, India</span>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <Phone className="h-4 w-4 text-gold shrink-0 mt-1" aria-hidden="true" />
-                    <div className="flex flex-wrap gap-x-4 gap-y-1">
-                      <a href="tel:+918328898151" className="hover:text-gold-light transition-colors">
-                        +91-8328898151
-                      </a>
-                      <a href="tel:+919937954728" className="hover:text-gold-light transition-colors">
-                        +91-9937954728
-                      </a>
-                      <a href="tel:+916371688614" className="hover:text-gold-light transition-colors">
-                        +91-6371688614
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <Mail className="h-4 w-4 text-gold shrink-0 mt-1" aria-hidden="true" />
-                    <a
-                      href="mailto:bhitarkanikamangroveshomestay@gmail.com"
-                      className="break-all hover:text-gold-light transition-colors"
-                    >
-                      bhitarkanikamangroveshomestay@gmail.com
-                    </a>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <Compass className="h-4 w-4 text-gold shrink-0 mt-1" aria-hidden="true" />
-                    <span>
-                      VIP Suites, AC Rooms &amp; Non-AC Rooms · Home-cooked Odia meals, garden lawn,
-                      Wi-Fi, parking &amp; boat safari travel desk
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap gap-4">
-                <a
-                  href={HOMESTAY_PROMO_DATA.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest-dark transition-colors hover:bg-gold-light"
-                >
-                  <span>Visit Official Website</span>
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Courtyard & Garden Lawn Photos */}
-            <motion.div
-              {...reveal(0.1)}
-              className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4"
-            >
-              <div className="overflow-hidden bg-forest-dark min-h-[240px]">
-                <OptimizedImage
-                  basePath="/images/optimized/gallery-courtyard-garden"
-                  alt="Palm-lined garden courtyard at Bhitarkanika Mangroves Home Stay in Dangamal"
-                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
-                  width={1280}
-                  height={960}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-editorial hover:scale-105"
-                />
-              </div>
-              <div className="overflow-hidden bg-forest-dark min-h-[240px]">
-                <OptimizedImage
-                  basePath="/images/optimized/gallery-tropical-gazebo"
-                  alt="Green garden lawn and thatched gazebo at Bhitarkanika Mangroves Home Stay"
-                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
-                  width={1280}
-                  height={960}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-editorial hover:scale-105"
-                />
-              </div>
-            </motion.div>
           </div>
         </Container>
       </section>

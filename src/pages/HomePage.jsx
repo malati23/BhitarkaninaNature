@@ -1,10 +1,12 @@
 import { SeoHead } from '@/components/seo/SeoHead';
 import { HeroSection } from '@/components/sections/home/HeroSection';
 import { DiscoverSection } from '@/components/sections/home/DiscoverSection';
+import { ResortIntroSection } from '@/components/sections/home/ResortIntroSection';
+import { ResortShowcaseSection } from '@/components/sections/home/ResortShowcaseSection';
 import { NatureExperiencesSection } from '@/components/sections/home/NatureExperiencesSection';
-import { ConservationSection } from '@/components/sections/home/ConservationSection';
+import { FacilitiesSection } from '@/components/sections/home/FacilitiesSection';
 import { TravelGuideSection } from '@/components/sections/home/TravelGuideSection';
-import { HomestayPromoSection } from '@/components/sections/home/HomestayPromoSection';
+import { LocationMapSection } from '@/components/sections/home/LocationMapSection';
 import { SEO_PAGES } from '@/data/seoMetadata';
 
 export function HomePage() {
@@ -13,10 +15,12 @@ export function HomePage() {
       <SeoHead {...SEO_PAGES.home} />
       <HeroSection />
       <DiscoverSection />
+      <ResortIntroSection />
+      <ResortShowcaseSection />
       <NatureExperiencesSection />
-      <ConservationSection />
+      <FacilitiesSection />
       <TravelGuideSection />
-      <HomestayPromoSection />
+      <LocationMapSection />
     </>
   );
 }

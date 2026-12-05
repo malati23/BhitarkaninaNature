@@ -83,125 +83,47 @@ export function HeroSection() {
       {/* Top Spacer for Fixed Header */}
       <div className="h-24 sm:h-28 shrink-0" aria-hidden="true" />
 
-      {/* Main Editorial Content */}
-      <Container className="relative z-20 my-auto py-8">
-        <div className="max-w-4xl">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentSlide.id}
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
-              animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <p className="eyebrow-editorial text-gold-light mb-5 sm:mb-6">
-                <span className="inline-block h-px w-8 bg-gold" aria-hidden="true" />
-                <span>{currentSlide.eyebrow}</span>
-              </p>
+      {/* Slider Arrows */}
+      <button
+        type="button"
+        onClick={handlePrev}
+        aria-label="Previous slide"
+        className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-forest-dark/40 text-white backdrop-blur-sm transition-colors hover:border-gold hover:bg-forest-dark/70 hover:text-gold-light"
+      >
+        <ChevronLeft className="h-5 w-5" />
+      </button>
 
-              <h1 className="font-serif text-hero-xl font-medium uppercase tracking-[0.02em] text-white">
-                {currentSlide.titleLineOne}
-                <span className="block italic font-normal text-cream">
-                  {currentSlide.titleLineTwo}
-                </span>
-              </h1>
+      <button
+        type="button"
+        onClick={handleNext}
+        aria-label="Next slide"
+        className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-forest-dark/40 text-white backdrop-blur-sm transition-colors hover:border-gold hover:bg-forest-dark/70 hover:text-gold-light"
+      >
+        <ChevronRight className="h-5 w-5" />
+      </button>
 
-              <p className="mt-6 max-w-xl text-base sm:text-lg font-normal leading-relaxed text-cream/90">
-                {currentSlide.description}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-
-          <div className="mt-9 sm:mt-10 flex flex-wrap items-center gap-4">
-            <Button href="#discover" variant="gold" size="lg">
-              <span>Explore Bhitarkanika</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
-      </Container>
-
-      {/* Bottom Controls: Scroll Indicator + Editorial Slide Switcher */}
-      <Container className="relative z-20 pb-8 sm:pb-10">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between border-t border-white/15 pt-6">
-          <a
-            href="#discover"
-            aria-label="Scroll down to Discover Bhitarkanika"
-            className="inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-cream/85 transition-colors hover:text-gold-light group w-fit"
-          >
-            <span className="flex h-9 w-9 items-center justify-center border border-white/30 transition-colors group-hover:border-gold">
-              <motion.span
-                animate={prefersReducedMotion ? undefined : { y: [0, 4, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <ChevronDown className="h-4 w-4 text-gold-light" aria-hidden="true" />
-              </motion.span>
-            </span>
-            <span>Scroll to Discover</span>
-          </a>
-
-          <div className="flex flex-wrap items-center gap-5 sm:gap-7">
-            {/* Slide Title + Counter */}
-            <div className="text-left sm:text-right">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-light">
-                0{activeIndex + 1} / 0{HERO_SLIDES.length}
-              </p>
-              <p className="mt-1 text-xs tracking-wide text-cream/85">{currentSlide.caption}</p>
-            </div>
-
-            {/* Slide Indicator Hairlines */}
-            <div
-              className="flex items-center gap-2"
-              role="tablist"
-              aria-label="Choose hero slide"
-            >
-              {HERO_SLIDES.map((slide, index) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={index === activeIndex}
-                  aria-label={`Slide ${index + 1}: ${slide.caption}`}
-                  onClick={() => setActiveIndex(index)}
-                  className={`h-[2px] transition-all duration-300 ${
-                    index === activeIndex
-                      ? 'w-10 bg-gold'
-                      : 'w-5 bg-white/35 hover:bg-white/70'
-                  }`}
-                />
-              ))}
-            </div>
-
-            {/* Prev / Pause / Next Controls */}
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous slide"
-                className="flex h-9 w-9 items-center justify-center border border-white/30 text-white transition-colors hover:border-gold hover:text-gold-light"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-                className="flex h-9 w-9 items-center justify-center border border-white/30 text-white transition-colors hover:border-gold hover:text-gold-light"
-              >
-                {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next slide"
-                className="flex h-9 w-9 items-center justify-center border border-white/30 text-white transition-colors hover:border-gold hover:text-gold-light"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </Container>
+      {/* Bottom Slider Indicator Symbols */}
+      <div
+        className="absolute bottom-6 inset-x-0 z-20 flex items-center justify-center gap-2.5"
+        role="tablist"
+        aria-label="Choose hero slide"
+      >
+        {HERO_SLIDES.map((slide, index) => (
+          <button
+            key={slide.id}
+            type="button"
+            role="tab"
+            aria-selected={index === activeIndex}
+            aria-label={`Slide ${index + 1}`}
+            onClick={() => setActiveIndex(index)}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              index === activeIndex
+                ? 'w-8 bg-gold'
+                : 'w-2.5 bg-white/50 hover:bg-white/80'
+            }`}
+          />
+        ))}
+      </div>
     </section>
   );
 }

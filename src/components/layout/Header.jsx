@@ -28,10 +28,14 @@ export function Header() {
         <Container className="flex items-center justify-between gap-6">
           <Link
             to="/"
-            className="shrink-0"
-            aria-label="Bhitarkanika National Park — Home"
+            className="shrink-0 flex items-center"
+            aria-label="Bhitarkanika Nature Resort — Home"
           >
-            <BrandMark isLight={isTransparent} />
+            <img
+              src="/images/logo.jpg"
+              alt="Bhitarkanika Nature Resort"
+              className="h-12 sm:h-14 w-auto rounded-sm object-contain shadow-sm"
+            />
           </Link>
 
           <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-4 xl:gap-7">
@@ -63,14 +67,16 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <Button
-              to="/contact#enquiry-form"
-              variant={isTransparent ? 'outlineLight' : 'forest'}
-              size="sm"
-              className="hidden sm:inline-flex"
+            <a
+              href="tel:+918328898151"
+              className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-[0.12em] border transition-colors duration-300 ${
+                isTransparent
+                  ? 'border-white/40 text-white hover:border-gold hover:text-gold-light'
+                  : 'border-forest/25 text-forest-dark hover:bg-forest-dark hover:text-cream'
+              }`}
             >
-              Plan Your Visit
-            </Button>
+              <span>+91 83288 98151</span>
+            </a>
 
             <button
               type="button"

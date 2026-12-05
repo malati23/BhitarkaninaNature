@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Calendar,
@@ -52,6 +53,12 @@ export function HomestayPage() {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+    window.setTimeout(() => {
+      const checkInInput = document.getElementById('booking-checkin');
+      if (checkInInput) {
+        checkInInput.focus({ preventScroll: true });
+      }
+    }, 450);
   };
 
   const handleChange = (e) => {
@@ -68,33 +75,11 @@ export function HomestayPage() {
     <>
       <SeoHead {...SEO_PAGES.homestay} />
 
-      <PageIntro
-        breadcrumb="Homestay"
-        eyebrow="Forest-Side Stay · Bankual, Dangamal"
-        title="Bhitarkanika"
-        titleAccent="Mangroves Home Stay."
-        description="Stay minutes from Bhitarkanika’s river jetties and Dangamal sanctuary core. Choose from our VIP Suite, AC Rooms, or Non-AC Rooms with home-cooked Odia meals and safari assistance."
-        image={{
-          basePath: '/images/optimized/gallery-courtyard-garden',
-          alt: 'Palm-lined garden courtyard and veranda at Bhitarkanika Mangroves Home Stay',
-          width: 1280,
-          height: 960,
-        }}
-        captionLeft="Bankual, Dangamal · Rajnagar"
-        captionRight="1 VIP · 3 AC · 5 Non-AC"
-        actions={
-          <Button
-            href="#room-booking-form"
-            variant="forest"
-            size="md"
-          >
-            <span>Request Room Booking</span>
-          </Button>
-        }
-      />
-
       {/* Room Categories */}
-      <section aria-labelledby="rooms-heading" className="bg-cream py-20 sm:py-28 text-forest-dark">
+      <section
+        aria-labelledby="rooms-heading"
+        className="bg-cream pt-28 sm:pt-36 pb-20 sm:pb-28 text-forest-dark"
+      >
         <Container>
           <motion.div {...reveal(0)}>
             <SectionHeading
@@ -114,7 +99,10 @@ export function HomestayPage() {
                 className="group bg-white border border-forest/15 flex flex-col justify-between"
               >
                 <div>
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-forest-dark">
+                  <Link
+                    to={`/homestay/${room.id}`}
+                    className="block aspect-[4/3] w-full overflow-hidden bg-forest-dark"
+                  >
                     <OptimizedImage
                       basePath={room.image.basePath}
                       alt={room.image.alt}
@@ -123,7 +111,7 @@ export function HomestayPage() {
                       height={room.image.height}
                       className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
 
                   <div className="p-7">
                     <div className="flex items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-olive">
@@ -132,29 +120,25 @@ export function HomestayPage() {
                     </div>
 
                     <h3 className="mt-2 font-serif text-2xl sm:text-[28px] font-medium text-forest-dark">
-                      {room.name}
+                      <Link
+                        to={`/homestay/${room.id}`}
+                        className="hover:text-olive transition-colors"
+                      >
+                        {room.name}
+                      </Link>
                     </h3>
                     <p className="mt-3 text-sm leading-[1.8] text-forest-dark/75">
                       {room.description}
                     </p>
-
-                    <ul className="mt-5 space-y-2 border-t border-forest/10 pt-4 text-xs text-forest-dark/80">
-                      {room.features.map((feat) => (
-                        <li key={feat} className="flex items-center gap-2">
-                          <span className="h-1 w-1 bg-gold-dark shrink-0" aria-hidden="true" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
 
                 <div className="px-7 pb-7 pt-2">
                   <Button
+                    to={`/homestay/${room.id}`}
                     variant="forest"
                     size="md"
                     className="w-full"
-                    onClick={() => handleSelectRoom(room.name)}
                   >
                     <span>Select {room.name}</span>
                   </Button>
