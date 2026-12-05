@@ -37,7 +37,7 @@ export function HeroSection() {
     <section
       aria-label="Bhitarkanika National Park"
       aria-roledescription="carousel"
-      className="relative min-h-[100svh] sm:h-screen sm:min-h-[680px] sm:max-h-[1080px] w-full flex flex-col justify-between overflow-hidden bg-forest-dark text-white"
+      className="relative h-[300px] sm:h-[460px] md:h-[580px] lg:h-screen lg:min-h-[680px] lg:max-h-[1080px] w-full flex flex-col justify-between overflow-hidden bg-forest-dark text-white"
     >
       {/* Full-Screen Cinematic Slideshow */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
