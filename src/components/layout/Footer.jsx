@@ -12,9 +12,9 @@ export function Footer() {
           <div className="md:col-span-5 space-y-5">
             <Link to="/" aria-label="Bhitarkanika Nature Resort — Home" className="inline-block">
               <img
-                src="/images/logo.jpg"
-                alt="Bhitarkanika Nature Resort"
-                className="h-16 sm:h-20 w-auto rounded-sm object-contain"
+                src="/images/logo.png"
+                alt="Bhitarkanika Nature's Resort"
+                className="h-16 sm:h-20 w-auto object-contain"
               />
             </Link>
             <p className="max-w-md text-sm leading-[1.85] text-cream/75">

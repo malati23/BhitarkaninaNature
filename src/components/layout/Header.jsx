@@ -32,9 +32,9 @@ export function Header() {
             aria-label="Bhitarkanika Nature Resort — Home"
           >
             <img
-              src="/images/logo.jpg"
-              alt="Bhitarkanika Nature Resort"
-              className="h-12 sm:h-14 w-auto rounded-sm object-contain shadow-sm"
+              src="/images/logo.png"
+              alt="Bhitarkanika Nature's Resort"
+              className="h-12 sm:h-14 w-auto object-contain"
             />
           </Link>
 
