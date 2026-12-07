@@ -203,11 +203,9 @@ export function NatureExperiencesSection() {
 
         {/* ROW 2: Fixed-BG Boat Safari Left (4) + Gold Left-Pointer Card & Framed Small Photo Center (4) + Fixed-BG Portrait Right (4) */}
         <motion.div {...reveal(0.08)} className="mt-3 grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <FixedParallaxPhotoTile
+          <MosaicPhotoTile
             photo={rowTwo.leftPhoto}
             sizes="(min-width: 1024px) 32vw, 100vw"
-            bgPosition="calc(19vw - 40vh) center"
-            bgSize="auto 100vh"
             className="lg:col-span-4 h-[340px] sm:h-[400px] lg:h-[460px]"
           />
 

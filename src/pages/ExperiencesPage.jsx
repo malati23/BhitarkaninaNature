@@ -93,10 +93,10 @@ export function ExperiencesPage() {
         titleAccent="Quiet Creeks."
         description="Drift aboard forest-approved wooden boats at 7:00 AM dawn mist or 2:00 PM low tide, walk elevated mangrove boardwalks at Dangmal, and witness Bagagahana’s heronry."
         image={{
-          basePath: '/images/optimized/hero-boat-safari',
-          alt: 'Wooden river boat Maa Dhamarai gliding along emerald Bhitarkanika creeks',
-          width: 1000,
-          height: 720,
+          basePath: '/images/optimized/mosaic-entrance-arch',
+          alt: 'Yellow entrance arch gate of Bhitarkanika Nature Home Stay surrounded by palms',
+          width: 853,
+          height: 1280,
         }}
         captionLeft="Morning & Afternoon Safaris"
         captionRight="Khola · Gupti · Dangmal"
@@ -132,22 +132,24 @@ export function ExperiencesPage() {
                 <motion.article
                   key={exp.id}
                   {...reveal(0.05)}
-                  className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-olive/20 shadow-sm overflow-hidden"
+                  className="grid grid-cols-1 lg:grid-cols-12 bg-white rounded-2xl border border-gold/40 shadow-md overflow-hidden"
                 >
                   {/* Image Column */}
                   <div
-                    className={`lg:col-span-6 overflow-hidden bg-forest-dark min-h-[260px] sm:min-h-[340px] ${
+                    className={`lg:col-span-6 relative p-3 bg-cream-light/60 ${
                       isReversed ? 'lg:order-2' : ''
                     }`}
                   >
-                    <OptimizedImage
-                      basePath={exp.image.basePath}
-                      alt={exp.image.alt}
-                      sizes="(min-width: 1024px) 48vw, 100vw"
-                      width={exp.image.width}
-                      height={exp.image.height}
-                      className="h-full w-full object-cover transition-transform duration-700 ease-editorial hover:scale-105"
-                    />
+                    <div className="h-full w-full overflow-hidden rounded-xl border border-gold/35 bg-forest-dark aspect-[16/10] lg:aspect-auto lg:min-h-[360px]">
+                      <OptimizedImage
+                        basePath={exp.image.basePath}
+                        alt={exp.image.alt}
+                        sizes="(min-width: 1024px) 48vw, 100vw"
+                        width={exp.image.width}
+                        height={exp.image.height}
+                        className="h-full w-full object-cover transition-transform duration-700 ease-editorial hover:scale-105"
+                      />
+                    </div>
                   </div>
 
                   {/* Content Column */}

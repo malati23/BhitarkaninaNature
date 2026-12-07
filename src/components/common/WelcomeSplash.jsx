@@ -101,7 +101,7 @@ export function WelcomeSplash() {
               transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="font-serif text-3xl font-medium tracking-tight text-cream sm:text-5xl md:text-6xl"
             >
-              Welcome to Bhitarkanika
+              Welcome to Bhitarkanika Nature Resort
             </motion.h1>
 
             <motion.p

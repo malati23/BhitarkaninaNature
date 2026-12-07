@@ -96,12 +96,12 @@ export function HomestayPage() {
               <motion.article
                 key={room.id}
                 {...reveal(0.05 * idx)}
-                className="group bg-white border border-forest/15 flex flex-col justify-between"
+                className="group bg-white border border-forest/15 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
               >
                 <div>
                   <Link
                     to={`/homestay/${room.id}`}
-                    className="block aspect-[4/3] w-full overflow-hidden bg-forest-dark"
+                    className="relative block aspect-[4/3] w-full overflow-hidden bg-forest-dark"
                   >
                     <OptimizedImage
                       basePath={room.image.basePath}
@@ -110,6 +110,10 @@ export function HomestayPage() {
                       width={room.image.width}
                       height={room.image.height}
                       className="h-full w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-3 border border-gold/35 rounded-xl"
                     />
                   </Link>
 

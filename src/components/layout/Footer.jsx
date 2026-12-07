@@ -83,14 +83,11 @@ export function Footer() {
                 Bankual, Dangamal, Rajnagar, Kendrapara, Odisha - 754248, India
               </p>
               <p className="text-xs text-cream/80 flex flex-wrap gap-x-3 gap-y-1">
+                <a href="tel:+91993797028" className="hover:text-gold-light transition-colors">
+                  +91-993797028
+                </a>
                 <a href="tel:+918328898151" className="hover:text-gold-light transition-colors">
                   +91-8328898151
-                </a>
-                <a href="tel:+919937954728" className="hover:text-gold-light transition-colors">
-                  +91-9937954728
-                </a>
-                <a href="tel:+916371688614" className="hover:text-gold-light transition-colors">
-                  +91-6371688614
                 </a>
               </p>
             </div>

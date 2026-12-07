@@ -65,21 +65,21 @@ export function PageIntro({
             transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="relative overflow-hidden bg-forest-dark group">
-              <div className="h-[320px] sm:h-[420px] lg:h-[460px] w-full overflow-hidden">
-                <OptimizedImage
-                  basePath={image.basePath}
-                  alt={image.alt}
-                  sizes="(min-width: 1024px) 48vw, 100vw"
-                  width={image.width}
-                  height={image.height}
-                  priority
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
-                />
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-4 border border-gold/40"
+            <div
+              className={`relative overflow-hidden border border-gold/45 shadow-md group ${
+                image.height > image.width
+                  ? 'mx-auto max-w-[360px] sm:max-w-[400px] aspect-[2/3] rounded-t-[160px] rounded-b-2xl'
+                  : 'rounded-xl h-[340px] sm:h-[440px] lg:h-[480px] w-full'
+              }`}
+            >
+              <OptimizedImage
+                basePath={image.basePath}
+                alt={image.alt}
+                sizes="(min-width: 1024px) 48vw, 100vw"
+                width={image.width}
+                height={image.height}
+                priority
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
               />
             </div>
             <div className="mt-3.5 flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-olive">

@@ -30,15 +30,15 @@ export function OffersPage() {
 
       <PageIntro
         breadcrumb="Offers"
-        eyebrow="Exclusive Packages"
-        title="Special"
-        titleAccent="Offers."
-        description="Seasonal sanctuary packages, family safari bundles, and direct-booking privileges crafted for your stay at Bhitarkanika Nature Resort."
+        eyebrow="Bhitarkanika Nature’s Resort · Exclusive Deals"
+        title="Stay Close"
+        titleAccent="To Wild Serenity."
+        description="Unlock seasonal sanctuary packages, family safari bundles, and direct-booking privileges crafted for your stay at Bhitarkanika Nature’s Resort."
         image={{
-          basePath: '/images/optimized/gallery-tropical-gazebo',
-          alt: 'Garden lawn and thatched gazebo at Bhitarkanika Nature Resort',
-          width: 1280,
-          height: 960,
+          basePath: '/images/optimized/offers-poster',
+          alt: 'Bhitarkanika Nature Resort sunset banner in Dangamal, Kendrapara, Odisha',
+          width: 1024,
+          height: 682,
         }}
         captionLeft="Direct Booking Benefits"
         captionRight="Best Rate Guaranteed"
@@ -71,12 +71,12 @@ export function OffersPage() {
               <motion.article
                 key={offer.id}
                 {...reveal(0.06 * (idx % 2))}
-                className="group bg-white border border-olive/20 shadow-sm flex flex-col justify-between overflow-hidden"
+                className="group bg-white border border-olive/20 rounded-xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between overflow-hidden"
               >
                 <div>
                   <Link
                     to={`/offers/${offer.id}`}
-                    className="relative block aspect-[16/10] w-full overflow-hidden bg-forest-dark"
+                    className="relative block aspect-[16/9] w-full overflow-hidden bg-forest-dark"
                   >
                     <OptimizedImage
                       basePath={offer.image.basePath}

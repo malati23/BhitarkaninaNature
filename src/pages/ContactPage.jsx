@@ -21,8 +21,13 @@ import { SeoHead } from '@/components/seo/SeoHead';
 import { HOMESTAY_PROMO_DATA } from '@/data/conservationAndStayData';
 import { SEO_PAGES } from '@/data/seoMetadata';
 
+const FORMSUBMIT_EMAIL = 'justfun09865@gmail.com';
+const WHATSAPP_NUMBER = '+918328898151';
+
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
   const [formState, setFormState] = useState({
     name: '',
     email: '',
@@ -41,11 +46,11 @@ export function ContactPage() {
     prefersReducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 22 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, amount: 0.14 },
-          transition: { duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] },
-        };
+        initial: { opacity: 0, y: 22 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, amount: 0.14 },
+        transition: { duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] },
+      };
 
   const { hash } = useLocation();
 
@@ -58,9 +63,61 @@ export function ContactPage() {
     setFormState((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSending(true);
+    setErrorMsg('');
+
+    try {
+      const formData = new FormData();
+      formData.append('_subject', `New Enquiry from ${formState.name} — Bhitarkanika Nature Resort`);
+      formData.append('_captcha', 'false');
+      formData.append('name', formState.name);
+      formData.append('email', formState.email);
+      formData.append('phone', formState.phone || 'Not provided');
+      formData.append('roomType', formState.roomType);
+      formData.append('checkIn', formState.checkIn || 'Not specified');
+      formData.append('checkOut', formState.checkOut || 'Not specified');
+      formData.append('guests', formState.guests);
+      formData.append('gate', formState.gate);
+      formData.append('season', formState.season);
+      formData.append('message', formState.message);
+
+      const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send enquiry. Please try again.');
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setErrorMsg(err.message || 'Unable to send email right now. Please try WhatsApp.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const handleWhatsAppSend = () => {
+    const lines = [
+      '*New Enquiry — Bhitarkanika Nature Resort*',
+      `Name: ${formState.name || '-'}`,
+      `Email: ${formState.email || '-'}`,
+      `Phone: ${formState.phone || '-'}`,
+      `Room Preference: ${formState.roomType}`,
+      `Check-In: ${formState.checkIn || '-'}`,
+      `Check-Out: ${formState.checkOut || '-'}`,
+      `Guests: ${formState.guests}`,
+      `Entry Gate: ${formState.gate}`,
+      `Travel Window: ${formState.season}`,
+      `Message: ${formState.message || '-'}`,
+    ];
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -384,10 +441,26 @@ export function ContactPage() {
                     />
                   </div>
 
-                  <Button type="submit" variant="forest" size="lg">
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>Submit Enquiry</span>
-                  </Button>
+                  {errorMsg && (
+                    <p className="text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">
+                      {errorMsg}
+                    </p>
+                  )}
+
+                  <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                    <Button type="submit" variant="forest" size="lg" disabled={sending}>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>{sending ? 'Sending...' : 'Send via Email'}</span>
+                    </Button>
+
+                    <button
+                      type="button"
+                      onClick={handleWhatsAppSend}
+                      className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#20bd5a]"
+                    >
+                      <span>Send via WhatsApp</span>
+                    </button>
+                  </div>
                 </form>
               )}
             </motion.div>

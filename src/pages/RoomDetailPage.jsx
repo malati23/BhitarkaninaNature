@@ -41,21 +41,47 @@ export function RoomDetailPage() {
   const { roomId } = useParams();
   const room = HOMESTAY_ROOMS.find((item) => item.id === roomId) || HOMESTAY_ROOMS[0];
 
-  const gallerySlides = [
-    room.image,
-    {
-      basePath: '/images/optimized/gallery-room-yellow',
-      alt: `${room.name} bright bedroom interior at Bhitarkanika Nature Resort`,
-      width: 1024,
-      height: 877,
-    },
-    {
-      basePath: '/images/optimized/gallery-veranda-walkway',
-      alt: `${room.name} cottage veranda and garden walkway`,
-      width: 1024,
-      height: 768,
-    },
-  ];
+  const gallerySlides =
+    room.id === 'ac-room'
+      ? [
+          room.image,
+          {
+            basePath: '/images/optimized/room-ac-view',
+            alt: 'AC Room interior with split air conditioner, double bed, and en-suite bathroom',
+            width: 1024,
+            height: 768,
+          },
+        ]
+      : room.id === 'vip-suite'
+      ? [
+          room.image,
+          {
+            basePath: '/images/optimized/room-ac-twin',
+            alt: 'VIP Suite with twin double beds, TV, and wall fans at Bhitarkanika Nature Resort',
+            width: 1024,
+            height: 877,
+          },
+          {
+            type: 'video',
+            src: '/videos/room-ac-tour.mp4',
+            alt: 'VIP Suite video tour at Bhitarkanika Nature Resort',
+          },
+        ]
+      : [
+          room.image,
+          {
+            basePath: '/images/optimized/gallery-room-yellow',
+            alt: `${room.name} bright bedroom interior at Bhitarkanika Nature Resort`,
+            width: 1024,
+            height: 877,
+          },
+          {
+            basePath: '/images/optimized/gallery-veranda-walkway',
+            alt: `${room.name} cottage veranda and garden walkway`,
+            width: 1024,
+            height: 768,
+          },
+        ];
 
   const [slideIndex, setSlideIndex] = useState(0);
 
@@ -100,16 +126,25 @@ export function RoomDetailPage() {
 
           {/* Swosti-style 2-Column Layout: Left Photo Slider + Right FEATURES Table */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column: Room Photo Slider */}
+            {/* Left Column: Room Photo & Video Slider */}
             <div className="lg:col-span-7 relative overflow-hidden bg-forest-dark border border-olive/20 aspect-[4/3]">
-              <OptimizedImage
-                basePath={currentSlide.basePath}
-                alt={currentSlide.alt}
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                width={currentSlide.width}
-                height={currentSlide.height}
-                className="h-full w-full object-cover transition-opacity duration-500"
-              />
+              {currentSlide.type === 'video' ? (
+                <video
+                  src={currentSlide.src}
+                  controls
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <OptimizedImage
+                  basePath={currentSlide.basePath}
+                  alt={currentSlide.alt}
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  width={currentSlide.width}
+                  height={currentSlide.height}
+                  className="h-full w-full object-cover transition-opacity duration-500"
+                />
+              )}
 
               <button
                 type="button"

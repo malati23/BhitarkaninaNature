@@ -76,7 +76,7 @@ export function WeddingsMeetingsPage() {
                 <div>
                   <Link
                     to={`/weddings-meetings/${venue.id}`}
-                    className="block aspect-[16/10] w-full overflow-hidden bg-forest-dark"
+                    className="block aspect-[4/3] w-full overflow-hidden bg-forest-dark rounded-t-[80px] sm:rounded-t-[140px]"
                   >
                     <OptimizedImage
                       basePath={venue.image.basePath}
