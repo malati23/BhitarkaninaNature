@@ -21,7 +21,7 @@ import { SeoHead } from '@/components/seo/SeoHead';
 import { HOMESTAY_PROMO_DATA } from '@/data/conservationAndStayData';
 import { SEO_PAGES } from '@/data/seoMetadata';
 
-const FORMSUBMIT_EMAIL = 'justfun09865@gmail.com';
+const FORMSUBMIT_EMAIL = 'bhuyanmalati476@gmail.com';
 const WHATSAPP_NUMBER = '+918328898151';
 
 export function ContactPage() {
@@ -54,52 +54,23 @@ export function ContactPage() {
 
   const { hash } = useLocation();
 
+  const { search } = useLocation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+    if (new URLSearchParams(search).get('submitted') === 'true') {
+      setSubmitted(true);
+    }
+  }, [search]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormState((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = () => {
     setSending(true);
     setErrorMsg('');
-
-    try {
-      const formData = new FormData();
-      formData.append('_subject', `New Enquiry from ${formState.name} — Bhitarkanika Nature Resort`);
-      formData.append('_captcha', 'false');
-      formData.append('name', formState.name);
-      formData.append('email', formState.email);
-      formData.append('phone', formState.phone || 'Not provided');
-      formData.append('roomType', formState.roomType);
-      formData.append('checkIn', formState.checkIn || 'Not specified');
-      formData.append('checkOut', formState.checkOut || 'Not specified');
-      formData.append('guests', formState.guests);
-      formData.append('gate', formState.gate);
-      formData.append('season', formState.season);
-      formData.append('message', formState.message);
-
-      const response = await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_EMAIL}`, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to send enquiry. Please try again.');
-      }
-      setSubmitted(true);
-    } catch (err) {
-      setErrorMsg(err.message || 'Unable to send email right now. Please try WhatsApp.');
-    } finally {
-      setSending(false);
-    }
   };
 
   const handleWhatsAppSend = () => {
@@ -204,7 +175,7 @@ export function ContactPage() {
               {...reveal(0.08)}
               className="lg:col-span-7 bg-white border border-forest/15 p-8 sm:p-10 scroll-mt-28"
             >
-              {submitted ? (
+              {submitted && (
                 <div className="py-12 text-center space-y-4">
                   <CheckCircle2 className="h-10 w-10 text-forest mx-auto" aria-hidden="true" />
                   <h3 className="font-serif text-3xl font-medium text-forest-dark">
@@ -212,13 +183,13 @@ export function ContactPage() {
                   </h3>
                   <p className="max-w-md mx-auto text-sm leading-relaxed text-forest-dark/75">
                     Thank you, {formState.name || 'Traveler'}. For immediate stay reservations or
-                    forest-side logistics near Dangamal, you can also reach Bhitarkanika Mangroves
-                    Home Stay directly on{' '}
+                    logistics near Dangamal, you can also reach Bhitarkanika Nature Resort directly
+                    on{' '}
                     <a
-                      href="tel:+918328898151"
+                      href="tel:+91993797028"
                       className="font-semibold text-forest underline underline-offset-4"
                     >
-                      +91-8328898151
+                      +91-993797028
                     </a>
                     .
                   </p>
@@ -228,8 +199,25 @@ export function ContactPage() {
                     </Button>
                   </div>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+              )}
+
+              <form
+                action={`https://formsubmit.co/${FORMSUBMIT_EMAIL}`}
+                method="POST"
+                onSubmit={handleSubmit}
+                className={submitted ? 'hidden' : 'space-y-6'}
+              >
+                <input
+                  type="hidden"
+                  name="_next"
+                  value={typeof window !== 'undefined' ? `${window.location.origin}/contact?submitted=true` : ''}
+                />
+                    <input
+                      type="hidden"
+                      name="_subject"
+                      value={`New Enquiry from ${formState.name || 'Guest'} — Bhitarkanika Nature Resort`}
+                    />
+                    <input type="hidden" name="_captcha" value="false" />
                   <div>
                     <h3 className="font-serif text-3xl font-medium text-forest-dark">
                       Send a Sanctuary Enquiry
@@ -462,7 +450,6 @@ export function ContactPage() {
                     </button>
                   </div>
                 </form>
-              )}
             </motion.div>
           </div>
         </Container>

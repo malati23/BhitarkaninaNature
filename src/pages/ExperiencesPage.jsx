@@ -12,7 +12,7 @@ const EXPERIENCES_LIST = [
     id: 'boat-safari',
     tag: 'Signature Experience',
     title: 'Brackish Creek Boat Safari',
-    timing: '7:00 AM & 2:00 PM · 3–4 Hours',
+    timing: '11:00 AM & 2:30 PM · 3–4 Hours',
     location: 'Khola & Gupti Jetties',
     description:
       'Glide quietly aboard forest-approved wooden boats through narrow creeks as shifting coastal tides reveal hidden mudbanks, basking crocodiles, and misty waterways.',
@@ -27,7 +27,7 @@ const EXPERIENCES_LIST = [
     id: 'crocodile-spotting',
     tag: 'Wildlife Encounter',
     title: 'Saltwater Crocodile Spotting',
-    timing: 'Low Tide · Midday Sun',
+    timing: '11:30 AM – 3:00 PM · Low Tide',
     location: 'Bhitarkanika River & Creeks',
     description:
       'Bhitarkanika is home to India’s largest population of estuarine saltwater crocodiles. Spot them sun-basking along quiet tidal mudbanks from the safety of your safari boat.',
@@ -42,7 +42,7 @@ const EXPERIENCES_LIST = [
     id: 'forest-trails',
     tag: 'Sanctuary Wildlife',
     title: 'Spotted Deer & Nature Trails',
-    timing: 'Early Morning Walks',
+    timing: '6:30 AM – 8:30 AM (Before 9:00 AM Check-Out)',
     location: 'Dangamal Forest Corridor',
     description:
       'Stroll along peaceful forest clearings where herds of spotted deer graze in the morning light, accompanied by calls of monitor lizards, wild boars, and woodland birds.',
@@ -57,7 +57,7 @@ const EXPERIENCES_LIST = [
     id: 'odia-dining',
     tag: 'Resort Hospitality',
     title: 'Swad Odia Dining & Evening Lawn',
-    timing: 'Lunch & Dinner · 7:30 PM – 10:00 PM',
+    timing: 'Lunch 12:30 PM · Dinner 7:30 PM – 10:00 PM',
     location: 'Bhitarkanika Nature Resort, Dangamal',
     description:
       'Return from your safari to freshly cooked traditional Odia thalis, coastal seafood, and peaceful evenings under our palm-fringed courtyard and thatched gazebo.',

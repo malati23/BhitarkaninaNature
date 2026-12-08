@@ -97,7 +97,7 @@ export function RoomDetailPage() {
     { icon: Maximize2, text: `${room.inventory}` },
     { icon: BedDouble, text: 'King size bed with crisp linens' },
     { icon: Users, text: `Ideal for: ${room.idealFor}` },
-    { icon: Clock, text: 'Check-in: 12:00 PM · Check-out: 11:00 AM' },
+    { icon: Clock, text: 'Check-in: 10:30 AM · Check-out: 9:00 AM' },
     { icon: MapPin, text: 'Bankual, Dangamal · Rajnagar, Kendrapara' },
     { icon: Phone, text: 'Direct Booking: +91 83288 98151' },
     ...room.features.map((feat) => ({ icon: Sparkles, text: feat })),

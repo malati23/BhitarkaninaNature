@@ -5,7 +5,7 @@ import { Container } from '@/components/common/Container';
 const HIGHLIGHTS = [
   {
     icon: Clock,
-    text: 'Check-in - 12:00 PM & Check-out - 11:00 AM',
+    text: 'Check-in - 10:30 AM & Check-out - 9:00 AM',
   },
   {
     icon: Route,
