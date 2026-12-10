@@ -25,7 +25,7 @@ export function WeddingsMeetingsPage() {
     <>
       <SeoHead
         title="Weddings & Meetings | Bhitarkanika Nature Resort"
-        description="Host destination weddings, family celebrations, and corporate eco-retreats amid the tranquil mangroves of Bhitarkanika Nature Resort in Dangamal."
+        description="Host destination weddings, family celebrations, and corporate eco-retreats amid the tranquil mangroves of Bhitarkanika Nature Resort in Dangamala."
       />
 
       <PageIntro
@@ -40,7 +40,7 @@ export function WeddingsMeetingsPage() {
           width: 547,
           height: 365,
         }}
-        captionLeft="Bankual, Dangamal · Rajnagar"
+        captionLeft="Bankual, Dangamala · Rajnagar"
         captionRight="Up to 250 Guests"
         actions={
           <Button to="/contact" variant="forest" size="md">

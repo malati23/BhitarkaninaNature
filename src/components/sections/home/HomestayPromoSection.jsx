@@ -78,11 +78,11 @@ export function HomestayPromoSection() {
               </a>
 
               <a
-                href="tel:+918328898151"
+                href="tel:+917749900728"
                 className="inline-flex items-center gap-2 border border-forest/30 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest-dark transition-colors hover:border-forest hover:bg-forest hover:text-white"
               >
                 <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>+91-8328898151</span>
+                <span>+91-7749900728</span>
               </a>
             </div>
           </div>
@@ -103,7 +103,7 @@ export function HomestayPromoSection() {
             <div className="p-6 sm:p-7 border-t border-white/10 flex items-start gap-3 text-xs leading-relaxed text-cream/85">
               <MapPin className="h-4 w-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
               <span>
-                Convenient access to Dangamal Crocodile Centre, Khola Boat Gate, and Gupti Creek
+                Convenient access to Dangamala Crocodile Centre, Khola Boat Gate, and Gupti Creek
                 Jetty.
               </span>
             </div>

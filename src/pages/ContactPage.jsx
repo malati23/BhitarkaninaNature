@@ -21,8 +21,8 @@ import { SeoHead } from '@/components/seo/SeoHead';
 import { HOMESTAY_PROMO_DATA } from '@/data/conservationAndStayData';
 import { SEO_PAGES } from '@/data/seoMetadata';
 
-const FORMSUBMIT_EMAIL = 'bhuyanmalati476@gmail.com';
-const WHATSAPP_NUMBER = '+918328898151';
+const WEB3FORMS_ACCESS_KEY = 'ba90daef-cf77-4334-87f2-48a642478484';
+const WHATSAPP_NUMBER = '+917749900728';
 
 export function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -68,9 +68,45 @@ export function ContactPage() {
     setFormState((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     setSending(true);
     setErrorMsg('');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Enquiry from ${formState.name} — Bhitarkanika Nature Resort`,
+          from_name: formState.name,
+          name: formState.name,
+          email: formState.email,
+          phone: formState.phone || 'Not provided',
+          roomType: formState.roomType,
+          checkIn: formState.checkIn || 'Not specified',
+          checkOut: formState.checkOut || 'Not specified',
+          guests: formState.guests,
+          gate: formState.gate,
+          season: formState.season,
+          message: formState.message,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Failed to send enquiry. Please try again.');
+      }
+      setSubmitted(true);
+    } catch (err) {
+      setErrorMsg(err.message || 'Unable to send email right now. Please try WhatsApp.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleWhatsAppSend = () => {
@@ -100,14 +136,14 @@ export function ContactPage() {
         eyebrow="Sanctuary Visitor Desk"
         title="Contact &"
         titleAccent="Visitor Info."
-        description="Reach out for Bhitarkanika National Park route guidance, Khola and Gupti entry gate logistics, seasonal closure advisories, and verified local stay contacts near Dangamal."
+        description="Reach out for Bhitarkanika National Park route guidance, Khola and Gupti entry gate logistics, seasonal closure advisories, and verified local stay contacts near Dangamala."
         image={{
           basePath: '/images/optimized/hero-i-love-bhitarkanika',
           alt: 'I Love Bhitarkanika sanctuary gateway sign surrounded by palms in Kendrapara',
           width: 1600,
           height: 900,
         }}
-        captionLeft="Khola · Gupti · Dangamal"
+        captionLeft="Khola · Gupti · Dangamala"
         captionRight="Kendrapara, Odisha"
       />
 
@@ -141,6 +177,31 @@ export function ContactPage() {
                       Khola Gate &amp; Gupti Jetty (via Rajnagar), Kendrapara District, Odisha.
                       Reaching from Bhubaneswar Airport (~160 km), Bhadrak (~70 km via Chandbali),
                       or Cuttack (~130 km).
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <MapPin className="h-5 w-5 text-gold-dark shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-forest-dark">Resort Address</p>
+                    <p className="mt-1 text-forest-dark/75">
+                      Bankual, Dangamala, Kendrapara, Odisha 754248
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <Mail className="h-5 w-5 text-gold-dark shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="font-semibold text-forest-dark">Official Email</p>
+                    <p className="mt-1 text-forest-dark/75">
+                      <a
+                        href="mailto:Bhitarkanikanatureresort@gmail.com"
+                        className="hover:text-forest underline underline-offset-4"
+                      >
+                        Bhitarkanikanatureresort@gmail.com
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -183,13 +244,13 @@ export function ContactPage() {
                   </h3>
                   <p className="max-w-md mx-auto text-sm leading-relaxed text-forest-dark/75">
                     Thank you, {formState.name || 'Traveler'}. For immediate stay reservations or
-                    logistics near Dangamal, you can also reach Bhitarkanika Nature Resort directly
+                    logistics near Dangamala, you can also reach Bhitarkanika Nature Resort directly
                     on{' '}
                     <a
-                      href="tel:+91993797028"
+                      href="tel:+919937979028"
                       className="font-semibold text-forest underline underline-offset-4"
                     >
-                      +91-993797028
+                      +91-9937979028
                     </a>
                     .
                   </p>
@@ -202,22 +263,9 @@ export function ContactPage() {
               )}
 
               <form
-                action={`https://formsubmit.co/${FORMSUBMIT_EMAIL}`}
-                method="POST"
                 onSubmit={handleSubmit}
                 className={submitted ? 'hidden' : 'space-y-6'}
               >
-                <input
-                  type="hidden"
-                  name="_next"
-                  value={typeof window !== 'undefined' ? `${window.location.origin}/contact?submitted=true` : ''}
-                />
-                    <input
-                      type="hidden"
-                      name="_subject"
-                      value={`New Enquiry from ${formState.name || 'Guest'} — Bhitarkanika Nature Resort`}
-                    />
-                    <input type="hidden" name="_captcha" value="false" />
                   <div>
                     <h3 className="font-serif text-3xl font-medium text-forest-dark">
                       Send a Sanctuary Enquiry
@@ -467,12 +515,12 @@ export function ContactPage() {
                 Find Us in Bhitarkanika
               </h2>
               <p className="mt-2 text-sm text-forest-dark/75 max-w-xl">
-                Bankual, Dangamal · Rajnagar, Kendrapara, Odisha 754248 — minutes from the
+                Bankual, Dangamala · Rajnagar, Kendrapara, Odisha 754248 — minutes from the
                 Bhitarkanika National Park entry gate and boat safari jetty.
               </p>
             </div>
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Bhitarkanika+Mangroves+Home+Stay+Bankual+Dangamal+Odisha+754248"
+              href="https://www.google.com/maps/search/?api=1&query=Bhitarkanika+Mangroves+Home+Stay+Bankual+Dangamala+Odisha+754248"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 self-start sm:self-auto border border-forest-dark/25 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest-dark transition-colors hover:bg-forest-dark hover:text-cream"

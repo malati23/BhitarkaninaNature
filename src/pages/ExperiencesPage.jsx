@@ -43,7 +43,7 @@ const EXPERIENCES_LIST = [
     tag: 'Sanctuary Wildlife',
     title: 'Spotted Deer & Nature Trails',
     timing: '6:30 AM – 8:30 AM (Before 9:00 AM Check-Out)',
-    location: 'Dangamal Forest Corridor',
+    location: 'Dangamala Forest Corridor',
     description:
       'Stroll along peaceful forest clearings where herds of spotted deer graze in the morning light, accompanied by calls of monitor lizards, wild boars, and woodland birds.',
     image: {
@@ -58,7 +58,7 @@ const EXPERIENCES_LIST = [
     tag: 'Resort Hospitality',
     title: 'Swad Odia Dining & Evening Lawn',
     timing: 'Lunch 12:30 PM · Dinner 7:30 PM – 10:00 PM',
-    location: 'Bhitarkanika Nature Resort, Dangamal',
+    location: 'Bhitarkanika Nature Resort, Dangamala',
     description:
       'Return from your safari to freshly cooked traditional Odia thalis, coastal seafood, and peaceful evenings under our palm-fringed courtyard and thatched gazebo.',
     image: {

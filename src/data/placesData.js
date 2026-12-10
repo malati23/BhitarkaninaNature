@@ -5,7 +5,7 @@ export const PLACES_DATA = {
     'Explore Dangmal’s conservation hub, quiet creek gateways, avian rookeries, coastal marine reserves, and secluded Bay of Bengal shores.',
   destinations: [
     {
-      id: 'dangamal',
+      id: 'Dangamala',
       zone: 'Sanctuary Headquarters',
       title: 'Dangmal & Crocodile Breeding Centre',
       description:

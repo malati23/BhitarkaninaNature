@@ -41,7 +41,7 @@ export function BlogPage() {
         eyebrow="Sanctuary Journal · Odisha"
         title="Stories &"
         titleAccent="Travel Notes."
-        description="Curated guides and local insights on Bhitarkanika National Park — from mangrove boat safaris and wildlife sightings to family stays and quiet getaways in Dangamal."
+        description="Curated guides and local insights on Bhitarkanika National Park — from mangrove boat safaris and wildlife sightings to family stays and quiet getaways in Dangamala."
         image={{
           basePath: '/images/optimized/hero-boat-safari',
           alt: 'Traditional river boat cruising along Bhitarkanika mangrove creeks',
@@ -49,7 +49,7 @@ export function BlogPage() {
           height: 720,
         }}
         captionLeft={`${BLOG_POSTS.length} Featured Journal Articles`}
-        captionRight="Dangamal · Kendrapara"
+        captionRight="Dangamala · Kendrapara"
         actions={
           <Button to="/travel-guide" variant="forest" size="md">
             <span>Travel Guide</span>

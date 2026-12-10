@@ -9,7 +9,7 @@ const HIGHLIGHTS = [
   },
   {
     icon: Route,
-    text: 'Minutes from Khola & Dangamal Sanctuary Gates',
+    text: 'Minutes from Khola & Dangamala Sanctuary Gates',
   },
   {
     icon: Award,
@@ -82,7 +82,7 @@ export function DiscoverSection() {
               winding tidal creeks.
             </p>
             <p>
-              Nestled away from the bustle of the city in Bankual, Dangamal,{' '}
+              Nestled away from the bustle of the city in Bankual, Dangamala,{' '}
               <strong className="font-semibold text-forest-dark">Bhitarkanika Nature Resort</strong>{' '}
               is an embodiment of tranquil eco-hospitality inspired by its wild surroundings —
               uncluttered, warm, and deeply connected to the rhythm of the estuary.

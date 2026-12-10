@@ -58,10 +58,10 @@ export const SEO_PAGES = {
   blog: {
     title: 'Bhitarkanika Travel Blog | Safari Guides, Tips & Stay Stories',
     description:
-      'Read Bhitarkanika travel guides covering boat safari prices and timings, things to do, family nature trips, couples getaways, and staying in Bankual, Dangamal.',
+      'Read Bhitarkanika travel guides covering boat safari prices and timings, things to do, family nature trips, couples getaways, and staying in Bankual, Dangamala.',
     path: '/blog',
     keywords:
-      'Bhitarkanika blog, Bhitarkanika boat safari prices timings, things to do in Bhitarkanika, Dangamal travel guide',
+      'Bhitarkanika blog, Bhitarkanika boat safari prices timings, things to do in Bhitarkanika, Dangamala travel guide',
   },
   travelGuide: {
     title: 'Bhitarkanika Travel Guide | Best Season, Routes & Permit Info',
@@ -72,19 +72,19 @@ export const SEO_PAGES = {
       'Bhitarkanika travel guide, best time to visit Bhitarkanika, how to reach Bhitarkanika, Khola Gupti entry permit',
   },
   contact: {
-    title: 'Contact & Visitor Info | Bhitarkanika Sanctuary & Dangamal Stay',
+    title: 'Contact & Visitor Info | Bhitarkanika Sanctuary & Dangamala Stay',
     description:
-      'Get Bhitarkanika entry gate details for Khola and Gupti, seasonal advisories, and direct contact details for Bhitarkanika Mangroves Home Stay in Bankual, Dangamal.',
+      'Get Bhitarkanika entry gate details for Khola and Gupti, seasonal advisories, and direct contact details for Bhitarkanika Mangroves Home Stay in Bankual, Dangamala.',
     path: '/contact',
     keywords:
-      'Bhitarkanika contact, Bhitarkanika Mangroves Home Stay phone address, Dangamal Rajnagar Kendrapara',
+      'Bhitarkanika contact, Bhitarkanika Mangroves Home Stay phone address, Dangamala Rajnagar Kendrapara',
   },
   homestay: {
-    title: 'Bhitarkanika Mangroves Home Stay | Room Booking & Stay in Dangamal',
+    title: 'Bhitarkanika Mangroves Home Stay | Room Booking & Stay in Dangamala',
     description:
-      'Book your forest-side stay at Bhitarkanika Mangroves Home Stay in Bankual, Dangamal — VIP Suite, AC Rooms, and Non-AC Rooms near Khola and Gupti safari gates.',
+      'Book your forest-side stay at Bhitarkanika Mangroves Home Stay in Bankual, Dangamala — VIP Suite, AC Rooms, and Non-AC Rooms near Khola and Gupti safari gates.',
     path: '/homestay',
     keywords:
-      'Bhitarkanika Mangroves Home Stay, Bhitarkanika room booking, Dangamal homestay, hotel near Bhitarkanika National Park',
+      'Bhitarkanika Mangroves Home Stay, Bhitarkanika room booking, Dangamala homestay, hotel near Bhitarkanika National Park',
   },
 };

@@ -68,14 +68,14 @@ export function Header() {
 
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="tel:+91993797028"
+              href="tel:+919937979028"
               className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tracking-[0.12em] border transition-colors duration-300 ${
                 isTransparent
                   ? 'border-white/40 text-white hover:border-gold hover:text-gold-light'
                   : 'border-forest/25 text-forest-dark hover:bg-forest-dark hover:text-cream'
               }`}
             >
-              <span>+91 993797028</span>
+              <span>+91 9937979028</span>
             </a>
 
             <button

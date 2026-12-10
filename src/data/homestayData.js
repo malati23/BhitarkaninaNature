@@ -25,7 +25,7 @@ export const HOMESTAY_ROOMS = [
     inventory: '3 Rooms Available',
     idealFor: 'Families & Wildlife Travelers',
     description:
-      'Comfortable air-conditioned rooms blending traditional Odisha warmth with modern cooling amenities — ideal for families exploring Dangamal and Khola.',
+      'Comfortable air-conditioned rooms blending traditional Odisha warmth with modern cooling amenities — ideal for families exploring Dangamala and Khola.',
     features: [
       'Modern air conditioning',
       'En-suite bathroom with geyser',

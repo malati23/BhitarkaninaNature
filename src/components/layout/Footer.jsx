@@ -18,12 +18,12 @@ export function Footer() {
               />
             </Link>
             <p className="max-w-md text-sm leading-[1.85] text-cream/75">
-              Bhitarkanika Nature Resort — a tranquil eco-luxury retreat in Bankual, Dangamal,
+              Bhitarkanika Nature Resort — a tranquil eco-luxury retreat in Bankual, Dangamala,
               Kendrapara, Odisha, offering comfortable rooms, Swad Family Restaurant, and curated
               sanctuary experiences.
             </p>
             <p className="text-[11px] uppercase tracking-[0.22em] text-gold-light">
-              Bankual, Dangamal · Kendrapara, Odisha
+              Bankual, Dangamala · Kendrapara, Odisha
             </p>
           </div>
 
@@ -42,6 +42,14 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/cancellation-policy"
+                  className="text-sm text-cream/80 transition-colors hover:text-gold-light"
+                >
+                  Cancellation Policy
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -80,14 +88,14 @@ export function Footer() {
                 Bhitarkanika Nature Resort
               </p>
               <p className="text-xs text-cream/70">
-                Bankual, Dangamal, Rajnagar, Kendrapara, Odisha - 754248, India
+                Bankual, Dangamala, Kendrapara, Odisha 754248
               </p>
               <p className="text-xs text-cream/80 flex flex-wrap gap-x-3 gap-y-1">
-                <a href="tel:+91993797028" className="hover:text-gold-light transition-colors">
-                  +91-993797028
+                <a href="tel:+919937979028" className="hover:text-gold-light transition-colors">
+                  +91-9937979028
                 </a>
-                <a href="tel:+918328898151" className="hover:text-gold-light transition-colors">
-                  +91-8328898151
+                <a href="tel:+917749900728" className="hover:text-gold-light transition-colors">
+                  +91-7749900728
                 </a>
               </p>
             </div>

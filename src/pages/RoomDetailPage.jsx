@@ -98,8 +98,8 @@ export function RoomDetailPage() {
     { icon: BedDouble, text: 'King size bed with crisp linens' },
     { icon: Users, text: `Ideal for: ${room.idealFor}` },
     { icon: Clock, text: 'Check-in: 10:30 AM · Check-out: 9:00 AM' },
-    { icon: MapPin, text: 'Bankual, Dangamal · Rajnagar, Kendrapara' },
-    { icon: Phone, text: 'Direct Booking: +91 83288 98151' },
+    { icon: MapPin, text: 'Bankual, Dangamala · Rajnagar, Kendrapara' },
+    { icon: Phone, text: 'Direct Booking: +91 7749900728' },
     ...room.features.map((feat) => ({ icon: Sparkles, text: feat })),
   ];
 
@@ -202,7 +202,11 @@ export function RoomDetailPage() {
               </div>
 
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                <Button to="/contact" variant="forest" className="w-full justify-center">
+                <Button
+                  to={`/homestay?room=${encodeURIComponent(room.name)}#room-booking-form`}
+                  variant="forest"
+                  className="w-full justify-center"
+                >
                   Book This Room
                 </Button>
                 <Button to="/homestay" variant="outlineDark" className="w-full justify-center">

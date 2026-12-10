@@ -1,5 +1,5 @@
 export function WhatsAppButton() {
-  const phoneNumber = '918328898151';
+  const phoneNumber = '919937979028';
   const message = encodeURIComponent(
     'Hello, I would like to inquire about Bhitarkanika Mangroves Home Stay and sanctuary tours.'
   );
@@ -11,7 +11,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
-      title="Chat on WhatsApp (+91 83288 98151)"
+      title="Chat on WhatsApp (+91 7749900728)"
       className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_rgba(37,211,102,0.4)] transition-transform duration-300 hover:scale-110 hover:bg-[#20bd5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:bottom-6 sm:right-6"
     >
       <svg

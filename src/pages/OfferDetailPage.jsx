@@ -100,11 +100,11 @@ export function OfferDetailPage() {
                 </p>
                 <p className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-gold-dark shrink-0" aria-hidden="true" />
-                  <span>Bankual, Dangamal · Rajnagar, Kendrapara, Odisha</span>
+                  <span>Bankual, Dangamala · Rajnagar, Kendrapara, Odisha</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-gold-dark shrink-0" aria-hidden="true" />
-                  <span>Direct Booking: +91 83288 98151</span>
+                  <span>Direct Booking: +91 7749900728</span>
                 </p>
               </div>
 

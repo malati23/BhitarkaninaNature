@@ -28,15 +28,15 @@ export const CONSERVATION_DATA = {
 export const HOMESTAY_PROMO_DATA = {
   eyebrow: 'Where to Stay Near the Sanctuary',
   heading: 'Bhitarkanika Mangroves Home Stay',
-  tagline: 'Verified Forest-Side Accommodation Base in Bankual, Dangamal',
+  tagline: 'Verified Forest-Side Accommodation Base in Bankual, Dangamala',
   disclaimer:
     'While this portal is an independent nature and wildlife guide, visitors seeking accommodation close to the sanctuary gates can explore our featured regional stay partner below.',
   description:
-    'Located in Bankual, Dangamal (Rajnagar, Kendrapara), Bhitarkanika Mangroves Home Stay offers a convenient base near the park’s core entry corridors — ideal for reaching early morning boat safaris and forest trails.',
+    'Located in Bankual, Dangamala (Rajnagar, Kendrapara), Bhitarkanika Mangroves Home Stay offers a convenient base near the park’s core entry corridors — ideal for reaching early morning boat safaris and forest trails.',
   highlights: [
     {
       label: 'Address',
-      value: 'Bankual, Dangamal, Rajnagar, Kendrapara, Odisha - 754248, India',
+      value: 'Bankual, Dangamala, Rajnagar, Kendrapara, Odisha - 754248, India',
     },
     {
       label: 'Room Categories',
@@ -49,13 +49,13 @@ export const HOMESTAY_PROMO_DATA = {
     {
       label: 'Direct Contact',
       value:
-        '+91-8328898151 · +91-9937954728 · +91-6371688614 · bhitarkanikamangroveshomestay@gmail.com',
+        '+91-7749900728 · +91-9937954728 · +91-6371688614 · bhitarkanikamangroveshomestay@gmail.com',
     },
   ],
   websiteUrl: 'https://www.bhitarkanikamangroveshomestay.com/',
   image: {
     basePath: '/images/optimized/hero-i-love-bhitarkanika',
-    alt: 'Bhitarkanika sanctuary welcome gateway near Dangamal surrounded by palms and greenery',
+    alt: 'Bhitarkanika sanctuary welcome gateway near Dangamala surrounded by palms and greenery',
     width: 1600,
     height: 900,
   },

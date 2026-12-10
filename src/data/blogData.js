@@ -29,7 +29,7 @@ export const BLOG_POSTS = [
       {
         heading: 'Introduction',
         paragraphs: [
-          'A trip to Bhitarkanika National Park is incomplete without experiencing a tranquil creek boat safari. Its mangrove-lined waterways, basking estuarine saltwater crocodiles, and diverse birdlife create one of India’s most distinctive wildlife journeys. Staying close to the park at Bhitarkanika Mangroves Home Stay in Bankual, Dangamal gives travelers smooth jetty access, local safari guidance, and welcome comfort after hours on the river.',
+          'A trip to Bhitarkanika National Park is incomplete without experiencing a tranquil creek boat safari. Its mangrove-lined waterways, basking estuarine saltwater crocodiles, and diverse birdlife create one of India’s most distinctive wildlife journeys. Staying close to the park at Bhitarkanika Mangroves Home Stay in Bankual, Dangamala gives travelers smooth jetty access, local safari guidance, and welcome comfort after hours on the river.',
         ],
       },
       {
@@ -95,7 +95,7 @@ export const BLOG_POSTS = [
         bullets: [
           {
             label: 'Proximity to Safari Entry Points',
-            text: 'Situated in Bankual, Dangamal near the river jetties so you avoid long pre-dawn road commutes.',
+            text: 'Situated in Bankual, Dangamala near the river jetties so you avoid long pre-dawn road commutes.',
           },
           {
             label: 'Personalized Safari Arrangements',
@@ -140,9 +140,9 @@ export const BLOG_POSTS = [
     date: 'September 12, 2025',
     author: 'bhitarkanikamghs',
     readTime: '4 min read',
-    tag: 'Sanctuary Base · Bankual, Dangamal',
+    tag: 'Sanctuary Base · Bankual, Dangamala',
     excerpt:
-      'Discover why staying right beside the Dangamal sanctuary corridor in Bankual lets nature travelers reach early-morning creek safaris effortlessly while enjoying authentic Odisha hospitality.',
+      'Discover why staying right beside the Dangamala sanctuary corridor in Bankual lets nature travelers reach early-morning creek safaris effortlessly while enjoying authentic Odisha hospitality.',
     image: {
       basePath: '/images/optimized/hero-i-love-bhitarkanika',
       alt: 'I Love Bhitarkanika sanctuary gateway near Bhitarkanika Mangroves Home Stay in Kendrapara',
@@ -150,7 +150,7 @@ export const BLOG_POSTS = [
       height: 900,
     },
     highlights: [
-      'Situated in Bankual, Dangamal, Rajnagar (Odisha - 754248)',
+      'Situated in Bankual, Dangamala, Rajnagar (Odisha - 754248)',
       '1 VIP Suite, 3 AC Rooms, and 5 Non-AC Rooms',
       'Garden lawn, home-cooked Odia meals, Wi-Fi & safari desk',
     ],
@@ -158,7 +158,7 @@ export const BLOG_POSTS = [
       {
         heading: 'Staying Steps Away from the Mangrove Frontier',
         paragraphs: [
-          'For travelers planning an immersive journey into Bhitarkanika National Park, proximity to the sanctuary entry corridors shapes the entire experience. Located at Bankual in Dangamal, Rajnagar, Bhitarkanika Mangroves Home Stay places visitors close to the forest gates and river jetties so dawn boat departures begin without tiring highway commutes.',
+          'For travelers planning an immersive journey into Bhitarkanika National Park, proximity to the sanctuary entry corridors shapes the entire experience. Located at Bankual in Dangamala, Rajnagar, Bhitarkanika Mangroves Home Stay places visitors close to the forest gates and river jetties so dawn boat departures begin without tiring highway commutes.',
           'Surrounded by palm-lined lawns and quiet coastal greenery, the property blends rural Odisha warmth with reliable modern comforts — giving wildlife photographers, researchers, and leisure travelers a restorative base after hours along the creeks.',
         ],
       },
@@ -200,13 +200,13 @@ export const BLOG_POSTS = [
         heading: 'Boat Safaris & Saltwater Crocodile Sightings',
         paragraphs: [
           'Exploring Bhitarkanika begins on its labyrinth of brackish waterways fed by the Brahmani, Baitarani, and Dhamra rivers. Morning river cruises glide through cool river mist as kingfishers dart along overhanging branches, while afternoon low tides bring giant estuarine saltwater crocodiles onto exposed sunlit mudbanks.',
-          'Standard boat routes connect Khola and Gupti jetties with the Dangamal core reserve, offering serene views of Sundari, Avicennia, and Rhizophora mangrove roots.',
+          'Standard boat routes connect Khola and Gupti jetties with the Dangamala core reserve, offering serene views of Sundari, Avicennia, and Rhizophora mangrove roots.',
         ],
       },
       {
         heading: 'Canopy Walks, Village Trails & Coastal Shores',
         paragraphs: [
-          'On land, elevated mangrove boardwalks at Dangamal let visitors walk safely above tidal roots while spotting Chital deer, water monitor lizards, and colourful wetland birds. Longer excursions extend toward Bagagahana heronry, quiet coastal villages, and the secluded Habalikhati shore bordering Gahirmatha Marine Sanctuary.',
+          'On land, elevated mangrove boardwalks at Dangamala let visitors walk safely above tidal roots while spotting Chital deer, water monitor lizards, and colourful wetland birds. Longer excursions extend toward Bagagahana heronry, quiet coastal villages, and the secluded Habalikhati shore bordering Gahirmatha Marine Sanctuary.',
           'Returning to a quiet forest-side base in Bankual lets you round out the day with sunset river memories and traditional Odia dining.',
         ],
       },
@@ -262,7 +262,7 @@ export const BLOG_POSTS = [
     date: 'September 12, 2025',
     author: 'bhitarkanikamghs',
     readTime: '4 min read',
-    tag: 'Travel Planning · Dangamal Hub',
+    tag: 'Travel Planning · Dangamala Hub',
     excerpt:
       'How versatile room options, proximity to Khola and Gupti gates, and local safari coordination serve solo photographers, groups, couples, and weekend explorers alike.',
     image: {
@@ -273,7 +273,7 @@ export const BLOG_POSTS = [
     },
     highlights: [
       'Balanced room mix: 1 VIP Suite, 3 AC Rooms & 5 Non-AC Rooms',
-      'Close to Khola & Gupti boat entry points and Dangamal hub',
+      'Close to Khola & Gupti boat entry points and Dangamala hub',
       'Travel desk support for park permits, boats & local guides',
     ],
     sections: [
@@ -287,7 +287,7 @@ export const BLOG_POSTS = [
       {
         heading: 'Seamless Access to Gates & River Jetties',
         paragraphs: [
-          'Because Forest Department boat safaris operate on tide and daylight windows, staying right in Bankual, Dangamal saves precious morning hours and makes coordinating permits, river boats, and sanctuary guides straightforward.',
+          'Because Forest Department boat safaris operate on tide and daylight windows, staying right in Bankual, Dangamala saves precious morning hours and makes coordinating permits, river boats, and sanctuary guides straightforward.',
         ],
       },
     ],
@@ -314,13 +314,13 @@ export const BLOG_POSTS = [
     highlights: [
       'Spacious green lawn & safe enclosed garden courtyard for families',
       'Flexible AC & Non-AC room combinations for family groups',
-      'Short transit to Dangamal Crocodile Centre & boardwalk trails',
+      'Short transit to Dangamala Crocodile Centre & boardwalk trails',
     ],
     sections: [
       {
         heading: 'A Living Classroom Without Long Commutes',
         paragraphs: [
-          'Watching a 15-foot estuarine crocodile sunbathe on a mudbank, spotting Chital deer along forest clearings, or visiting the Dangamal Crocodile Breeding Centre and 23-foot skull museum leaves lasting memories for children and adults alike.',
+          'Watching a 15-foot estuarine crocodile sunbathe on a mudbank, spotting Chital deer along forest clearings, or visiting the Dangamala Crocodile Breeding Centre and 23-foot skull museum leaves lasting memories for children and adults alike.',
           'Minimizing road travel before and after boat safaris keeps multi-generational family trips relaxed and enjoyable.',
         ],
       },

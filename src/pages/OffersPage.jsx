@@ -25,7 +25,7 @@ export function OffersPage() {
     <>
       <SeoHead
         title="Special Offers & Packages | Bhitarkanika Nature Resort"
-        description="Explore exclusive stay packages, early-bird discounts, and family safari deals at Bhitarkanika Nature Resort in Dangamal, Odisha."
+        description="Explore exclusive stay packages, early-bird discounts, and family safari deals at Bhitarkanika Nature Resort in Dangamala, Odisha."
       />
 
       <PageIntro
@@ -36,7 +36,7 @@ export function OffersPage() {
         description="Unlock seasonal sanctuary packages, family safari bundles, and direct-booking privileges crafted for your stay at Bhitarkanika Nature’s Resort."
         image={{
           basePath: '/images/optimized/offers-poster',
-          alt: 'Bhitarkanika Nature Resort sunset banner in Dangamal, Kendrapara, Odisha',
+          alt: 'Bhitarkanika Nature Resort sunset banner in Dangamala, Kendrapara, Odisha',
           width: 1024,
           height: 682,
         }}

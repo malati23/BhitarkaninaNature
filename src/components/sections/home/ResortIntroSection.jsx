@@ -56,7 +56,7 @@ export function ResortIntroSection() {
           >
             <p>
               <strong className="font-semibold text-forest-dark">Bhitarkanika Nature Resort</strong>{' '}
-              is a serene sanctuary stay in Bankual, Dangamal, offering the warmth of Odia
+              is a serene sanctuary stay in Bankual, Dangamala, offering the warmth of Odia
               hospitality alongside modern comforts. Surrounded by lush green gardens and coastal
               mangrove air, our resort promises guests unforgettable wildlife experiences.
             </p>

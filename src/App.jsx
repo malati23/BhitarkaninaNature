@@ -17,6 +17,7 @@ import { WeddingsMeetingsPage } from '@/pages/WeddingsMeetingsPage';
 import { EventDetailPage } from '@/pages/EventDetailPage';
 import { OffersPage } from '@/pages/OffersPage';
 import { OfferDetailPage } from '@/pages/OfferDetailPage';
+import { CancellationPolicyPage } from '@/pages/CancellationPolicyPage';
 import { TravelGuidePage } from '@/pages/TravelGuidePage';
 import { WildlifePage } from '@/pages/WildlifePage';
 
@@ -46,6 +47,7 @@ export function App() {
           <Route path="/weddings-meetings/:eventId" element={<EventDetailPage />} />
           <Route path="/offers" element={<OffersPage />} />
           <Route path="/offers/:offerId" element={<OfferDetailPage />} />
+          <Route path="/cancellation-policy" element={<CancellationPolicyPage />} />
           <Route path="/gallery" element={<GalleryPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogDetailPage />} />

@@ -374,12 +374,12 @@ export function BlogDetailPage() {
                 </h3>
                 <p className="text-xs leading-relaxed text-cream/85 flex items-start gap-2">
                   <MapPin className="h-4 w-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Bankual, Dangamal, Rajnagar, Kendrapara, Odisha - 754248, India</span>
+                  <span>Bankual, Dangamala, Rajnagar, Kendrapara, Odisha - 754248, India</span>
                 </p>
                 <p className="text-xs text-cream/90 flex items-center gap-2">
                   <Phone className="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-                  <a href="tel:+918328898151" className="hover:text-gold-light">
-                    +91-8328898151
+                  <a href="tel:+917749900728" className="hover:text-gold-light">
+                    +91-7749900728
                   </a>
                 </p>
                 <div className="pt-2">

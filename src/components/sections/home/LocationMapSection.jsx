@@ -22,12 +22,12 @@ export function LocationMapSection() {
               Find Us in Bhitarkanika
             </h2>
             <p className="mt-2 text-sm text-forest-dark/75 max-w-xl">
-              Bankual, Dangamal · Rajnagar, Kendrapara, Odisha 754248 — minutes from the
+              Bankual, Dangamala, Kendrapara, Odisha 754248 — minutes from the
               Bhitarkanika National Park entry gate and boat safari jetty.
             </p>
           </div>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Bhitarkanika+Mangroves+Home+Stay+Bankual+Dangamal+Odisha+754248"
+            href="https://www.google.com/maps/search/?api=1&query=Bhitarkanika+Mangroves+Home+Stay+Bankual+Dangamala+Odisha+754248"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 self-start sm:self-auto border border-forest-dark/25 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-forest-dark transition-colors hover:bg-forest-dark hover:text-cream"
