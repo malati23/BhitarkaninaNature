@@ -245,32 +245,13 @@ export function HomestayPage() {
                 <div className="py-10 text-center space-y-4">
                   <CheckCircle2 className="h-10 w-10 text-forest mx-auto" aria-hidden="true" />
                   <h2 className="font-serif text-3xl font-medium text-forest-dark">
-                    Booking Request Prepared
+                    Thank You!
                   </h2>
                   <p className="max-w-md mx-auto text-sm leading-relaxed text-forest-dark/80">
-                    Thank you, {booking.name}. Your request for{' '}
-                    <strong>
-                      {booking.rooms} × {booking.roomType}
-                    </strong>{' '}
-                    ({booking.guests} guests) is ready. For instant confirmation, please call{' '}
-                    <a
-                      href="tel:+917749900728"
-                      className="font-semibold text-forest underline underline-offset-4"
-                    >
-                      +91-7749900728
-                    </a>{' '}
-                    or visit the official website.
+                    Congratulations, {booking.name}! Your booking request has been received successfully.
+                    Our team will contact you shortly to confirm your stay.
                   </p>
                   <div className="pt-4 flex flex-wrap justify-center gap-3">
-                    <a
-                      href={HOMESTAY_PROMO_DATA.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-forest px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-forest-dark"
-                    >
-                      <span>Confirm on Official Site</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
                     <Button variant="outlineDark" size="sm" onClick={() => setSubmitted(false)}>
                       Edit Request
                     </Button>
