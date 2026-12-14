@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Calendar,
@@ -497,6 +497,17 @@ export function ContactPage() {
                       <span>Send via WhatsApp</span>
                     </button>
                   </div>
+
+                  <p className="text-xs text-forest-dark/70 pt-1">
+                    By submitting, you agree to our{' '}
+                    <Link
+                      to="/cancellation-policy"
+                      className="text-forest font-semibold underline underline-offset-4 hover:text-olive"
+                    >
+                      Cancellation &amp; Refund Policy
+                    </Link>
+                    .
+                  </p>
                 </form>
             </motion.div>
           </div>

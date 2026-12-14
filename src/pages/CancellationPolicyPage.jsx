@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, Calculator, CheckCircle2, Clock, Phone, Send, ShieldAlert } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Clock, Phone, Send, ShieldAlert } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { Container } from '@/components/common/Container';
 import { SeoHead } from '@/components/seo/SeoHead';
@@ -33,8 +33,6 @@ const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
 const WHATSAPP_NUMBER = '919937979028';
 
 export function CancellationPolicyPage() {
-  const [amount, setAmount] = useState('3500');
-  const [hoursBefore, setHoursBefore] = useState('72+');
   const [cancelForm, setCancelForm] = useState({
     name: '',
     phone: '',
@@ -89,12 +87,6 @@ export function CancellationPolicyPage() {
     );
   };
 
-  const numericAmount = Math.max(0, Number(amount) || 0);
-  const deductionRate =
-    hoursBefore === '72+' ? 0.25 : hoursBefore === '24-48' ? 0.5 : 1;
-  const deductionAmount = Math.round(numericAmount * deductionRate);
-  const refundAmount = Math.max(0, numericAmount - deductionAmount);
-
   return (
     <>
       <SeoHead
@@ -145,72 +137,119 @@ export function CancellationPolicyPage() {
             ))}
           </div>
 
-          {/* Interactive Refund Calculator + Direct Cancellation */}
+          {/* Submit a Cancellation Request + Direct Cancellation */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-6 bg-white border border-olive/20 p-7 sm:p-9 shadow-sm">
-              <div className="flex items-center gap-2.5 mb-5">
-                <Calculator className="h-5 w-5 text-gold-dark" aria-hidden="true" />
-                <h2 className="font-serif text-2xl font-medium text-forest-dark">
-                  Refund Calculator
-                </h2>
-              </div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-forest-dark mb-2">
+                Submit a Cancellation Request
+              </h2>
+              <p className="text-sm text-forest-dark/75 mb-6">
+                Fill in your booking details below to request a cancellation via Email or WhatsApp.
+              </p>
 
-              <div className="space-y-5">
-                <div>
-                  <label
-                    htmlFor="calc-amount"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                  >
-                    Total Booking Amount (₹)
-                  </label>
-                  <input
-                    id="calc-amount"
-                    type="number"
-                    min="0"
-                    value={amount}
-                    onChange={(e) => setAmount(e.target.value)}
-                    className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                  />
+              {submitted ? (
+                <div className="py-8 text-center space-y-3">
+                  <CheckCircle2 className="h-10 w-10 text-forest mx-auto" aria-hidden="true" />
+                  <h3 className="font-serif text-2xl font-medium text-forest-dark">
+                    Cancellation Request Sent
+                  </h3>
+                  <p className="text-sm text-forest-dark/75">
+                    Thank you, {cancelForm.name}. Our team will process your request shortly.
+                  </p>
                 </div>
-
-                <div>
-                  <label
-                    htmlFor="calc-window"
-                    className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                  >
-                    Cancellation Time Before Check-In (10:30 AM)
-                  </label>
-                  <select
-                    id="calc-window"
-                    value={hoursBefore}
-                    onChange={(e) => setHoursBefore(e.target.value)}
-                    className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                  >
-                    <option value="72+">Within 6 hours of booking (25% cut)</option>
-                    <option value="24-48">Within 48 hours of check-in (50% cut)</option>
-                    <option value="<24">Within 24 hours of check-in (Non-refundable)</option>
-                  </select>
-                </div>
-
-                <div className="border-t border-olive/15 pt-4 grid grid-cols-2 gap-4 text-sm">
-                  <div className="bg-cream-light p-4 border border-olive/15">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-olive font-semibold">
-                      Cancellation Fee
-                    </p>
-                    <p className="mt-1 font-serif text-2xl font-semibold text-forest-dark">
-                      ₹{deductionAmount.toLocaleString('en-IN')}
-                    </p>
+              ) : (
+                <form onSubmit={handleCancelSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
+                        Guest Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={cancelForm.name}
+                        onChange={(e) => setCancelForm((p) => ({ ...p, name: e.target.value }))}
+                        placeholder="Your full name"
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
+                        Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={cancelForm.phone}
+                        onChange={(e) => setCancelForm((p) => ({ ...p, phone: e.target.value }))}
+                        placeholder="+91 98765 43210"
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      />
+                    </div>
                   </div>
-                  <div className="bg-forest-dark p-4 text-cream">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-gold-light font-semibold">
-                      Refundable Amount
-                    </p>
-                    <p className="mt-1 font-serif text-2xl font-semibold text-white">
-                      ₹{refundAmount.toLocaleString('en-IN')}
-                    </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        value={cancelForm.email}
+                        onChange={(e) => setCancelForm((p) => ({ ...p, email: e.target.value }))}
+                        placeholder="you@example.com"
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
+                        Check-In Date
+                      </label>
+                      <input
+                        type="date"
+                        required
+                        value={cancelForm.checkIn}
+                        onChange={(e) => setCancelForm((p) => ({ ...p, checkIn: e.target.value }))}
+                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                      />
+                    </div>
                   </div>
-                </div>
-              </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
+                      Reason / Booking Notes
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={cancelForm.reason}
+                      onChange={(e) => setCancelForm((p) => ({ ...p, reason: e.target.value }))}
+                      placeholder="Optional reason for cancellation..."
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    />
+                  </div>
+
+                  {errorMsg && (
+                    <p className="text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">
+                      {errorMsg}
+                    </p>
+                  )}
+
+                  <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                    <Button type="submit" variant="forest" size="lg" disabled={sending}>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>{sending ? 'Sending...' : 'Send via Email'}</span>
+                    </Button>
+                    <button
+                      type="button"
+                      onClick={handleCancelWhatsApp}
+                      className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#20bd5a]"
+                    >
+                      <span>Send via WhatsApp</span>
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
 
             <div className="lg:col-span-6 bg-forest-dark text-cream p-7 sm:p-9 space-y-5">
@@ -264,119 +303,6 @@ export function CancellationPolicyPage() {
             </div>
           </div>
 
-          {/* Cancellation Request Form */}
-          <div className="mt-12 bg-white border border-olive/20 p-7 sm:p-10 shadow-sm max-w-3xl mx-auto">
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-forest-dark mb-2">
-              Submit a Cancellation Request
-            </h2>
-            <p className="text-sm text-forest-dark/75 mb-6">
-              Fill in your booking details below to request a cancellation via Email or WhatsApp.
-            </p>
-
-            {submitted ? (
-              <div className="py-8 text-center space-y-3">
-                <CheckCircle2 className="h-10 w-10 text-forest mx-auto" aria-hidden="true" />
-                <h3 className="font-serif text-2xl font-medium text-forest-dark">
-                  Cancellation Request Sent
-                </h3>
-                <p className="text-sm text-forest-dark/75">
-                  Thank you, {cancelForm.name}. Our team will process your request shortly.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleCancelSubmit} className="space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
-                      Guest Name
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={cancelForm.name}
-                      onChange={(e) => setCancelForm((p) => ({ ...p, name: e.target.value }))}
-                      placeholder="Your full name"
-                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={cancelForm.phone}
-                      onChange={(e) => setCancelForm((p) => ({ ...p, phone: e.target.value }))}
-                      placeholder="+91 98765 43210"
-                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      value={cancelForm.email}
-                      onChange={(e) => setCancelForm((p) => ({ ...p, email: e.target.value }))}
-                      placeholder="you@example.com"
-                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
-                      Check-In Date
-                    </label>
-                    <input
-                      type="date"
-                      required
-                      value={cancelForm.checkIn}
-                      onChange={(e) => setCancelForm((p) => ({ ...p, checkIn: e.target.value }))}
-                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2">
-                    Reason / Booking Notes
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={cancelForm.reason}
-                    onChange={(e) => setCancelForm((p) => ({ ...p, reason: e.target.value }))}
-                    placeholder="Optional reason for cancellation..."
-                    className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                  />
-                </div>
-
-                {errorMsg && (
-                  <p className="text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">
-                    {errorMsg}
-                  </p>
-                )}
-
-                <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                  <Button type="submit" variant="forest" size="lg" disabled={sending}>
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>{sending ? 'Sending...' : 'Send via Email'}</span>
-                  </Button>
-                  <button
-                    type="button"
-                    onClick={handleCancelWhatsApp}
-                    className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#20bd5a]"
-                  >
-                    <span>Send via WhatsApp</span>
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
         </Container>
       </section>
     </>
