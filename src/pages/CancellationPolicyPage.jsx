@@ -17,14 +17,14 @@ const POLICY_TIERS = [
     window: 'Within 48 Hours of Check-In',
     deduction: '50% Cancellation Fee',
     refund: '50% Refundable',
-    detail: 'Cancellations made within 48 hours prior to 10:30 AM check-in receive a 50% refund.',
+    detail: 'Cancellations made within 48 hours prior to 10:00 AM check-in receive a 50% refund.',
     badgeClass: 'bg-gold text-forest-dark',
   },
   {
     window: 'Within 24 Hours of Check-In',
     deduction: '100% Cancellation Fee',
     refund: 'Non-Refundable',
-    detail: 'No-shows or cancellations within 24 hours of 10:30 AM check-in are non-refundable.',
+    detail: 'No-shows or cancellations within 24 hours of 10:00 AM check-in are non-refundable.',
     badgeClass: 'bg-red-700 text-white',
   },
 ];
@@ -106,7 +106,7 @@ export function CancellationPolicyPage() {
             </h1>
             <div className="mx-auto mt-4 h-px w-16 bg-gold" aria-hidden="true" />
             <p className="mt-4 text-sm sm:text-base text-forest-dark/75 leading-relaxed">
-              Standard check-in time is <strong>10:30 AM</strong> and check-out is{' '}
+              Standard check-in time is <strong>10:00 AM</strong> and check-out is{' '}
               <strong>9:00 AM</strong>. Refunds are calculated based on how many hours before
               check-in you submit your cancellation request.
             </p>
