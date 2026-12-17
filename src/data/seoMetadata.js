@@ -74,7 +74,7 @@ export const SEO_PAGES = {
   contact: {
     title: 'Contact & Booking Desk | Bhitarkanika Nature Resort, Dangamala',
     description:
-      'Contact Bhitarkanika Nature Resort in Bankual, Dangamala, Odisha 754248. Call +91-9937979028 or email Bhitarkanikanatureresort@gmail.com for room bookings & safari info.',
+      'Contact Bhitarkanika Nature Resort in Bankual, Dangamala, Odisha 754248. Call +91-9937979028 or email bhitarkanikanatureresort@gmail.com for room bookings & safari info.',
     path: '/contact',
     keywords:
       'Bhitarkanika Nature Resort contact, Dangamala resort phone number, Bhitarkanika room enquiry, Bankual Dangamala Odisha 754248',

@@ -197,10 +197,10 @@ export function ContactPage() {
                     <p className="font-semibold text-forest-dark">Official Email</p>
                     <p className="mt-1 text-forest-dark/75">
                       <a
-                        href="mailto:Bhitarkanikanatureresort@gmail.com"
+                        href="mailto:bhitarkanikanatureresort@gmail.com"
                         className="hover:text-forest underline underline-offset-4"
                       >
-                        Bhitarkanikanatureresort@gmail.com
+                        bhitarkanikanatureresort@gmail.com
                       </a>
                     </p>
                   </div>
@@ -266,249 +266,249 @@ export function ContactPage() {
                 onSubmit={handleSubmit}
                 className={submitted ? 'hidden' : 'space-y-6'}
               >
-                  <div>
-                    <h3 className="font-serif text-3xl font-medium text-forest-dark">
-                      Send a Sanctuary Enquiry
-                    </h3>
-                    <p className="mt-2 text-sm text-forest-dark/70">
-                      Share your preferred entry gate and travel season for Bhitarkanika route and
-                      visitor planning guidance.
-                    </p>
-                  </div>
+                <div>
+                  <h3 className="font-serif text-3xl font-medium text-forest-dark">
+                    Send a Sanctuary Enquiry
+                  </h3>
+                  <p className="mt-2 text-sm text-forest-dark/70">
+                    Share your preferred entry gate and travel season for Bhitarkanika route and
+                    visitor planning guidance.
+                  </p>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-name"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Full Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        name="name"
-                        type="text"
-                        required
-                        value={formState.name}
-                        onChange={handleChange}
-                        placeholder="Your name"
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-email"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Email Address
-                      </label>
-                      <input
-                        id="contact-email"
-                        name="email"
-                        type="email"
-                        required
-                        value={formState.email}
-                        onChange={handleChange}
-                        placeholder="you@example.com"
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-gate"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Preferred Entry Gate
-                      </label>
-                      <select
-                        id="contact-gate"
-                        name="gate"
-                        value={formState.gate}
-                        onChange={handleChange}
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      >
-                        <option>Khola Entry Gate</option>
-                        <option>Gupti Jetty Gate</option>
-                        <option>Chandbali Route</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-season"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Travel Window
-                      </label>
-                      <select
-                        id="contact-season"
-                        name="season"
-                        value={formState.season}
-                        onChange={handleChange}
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      >
-                        <option>October – March (Peak Season)</option>
-                        <option>August – October (Bagagahana Heronry)</option>
-                        <option>April (Early Summer Safari)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Homestay Room Booking Options */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-phone"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Phone / WhatsApp
-                      </label>
-                      <input
-                        id="contact-phone"
-                        name="phone"
-                        type="tel"
-                        value={formState.phone}
-                        onChange={handleChange}
-                        placeholder="+91 98765 43210"
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-room"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Homestay Room Preference
-                      </label>
-                      <select
-                        id="contact-room"
-                        name="roomType"
-                        value={formState.roomType}
-                        onChange={handleChange}
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      >
-                        <option value="VIP Suite">VIP Suite (₹3,500 / night)</option>
-                        <option value="AC Room">AC Room (₹2,200 / night)</option>
-                        <option value="Non-AC Room">Non-AC Room (₹1,500 / night)</option>
-                        <option value="Day Visit Only">No Room Needed (Day Visit Only)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-                    <div>
-                      <label
-                        htmlFor="contact-checkin"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Check-In Date
-                      </label>
-                      <input
-                        id="contact-checkin"
-                        name="checkIn"
-                        type="date"
-                        value={formState.checkIn}
-                        onChange={handleChange}
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-checkout"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Check-Out Date
-                      </label>
-                      <input
-                        id="contact-checkout"
-                        name="checkOut"
-                        type="date"
-                        value={formState.checkOut}
-                        onChange={handleChange}
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="contact-guests"
-                        className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
-                      >
-                        Guests
-                      </label>
-                      <select
-                        id="contact-guests"
-                        name="guests"
-                        value={formState.guests}
-                        onChange={handleChange}
-                        className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
-                      >
-                        <option value="1">1 Guest</option>
-                        <option value="2">2 Guests</option>
-                        <option value="3">3 Guests</option>
-                        <option value="4">4 Guests</option>
-                        <option value="5+">5+ Guests (Group)</option>
-                      </select>
-                    </div>
-                  </div>
-
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
-                      htmlFor="contact-message"
+                      htmlFor="contact-name"
                       className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
                     >
-                      Your Questions
+                      Full Name
                     </label>
-                    <textarea
-                      id="contact-message"
-                      name="message"
-                      rows={4}
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
                       required
-                      value={formState.message}
+                      value={formState.name}
                       onChange={handleChange}
-                      placeholder="Ask about creek boat timings, wildlife zones, or connectivity from Bhubaneswar / Bhadrak..."
+                      placeholder="Your name"
                       className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
                     />
                   </div>
 
-                  {errorMsg && (
-                    <p className="text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">
-                      {errorMsg}
-                    </p>
-                  )}
-
-                  <div className="flex flex-col sm:flex-row gap-3 pt-1">
-                    <Button type="submit" variant="forest" size="lg" disabled={sending}>
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>{sending ? 'Sending...' : 'Send via Email'}</span>
-                    </Button>
-
-                    <button
-                      type="button"
-                      onClick={handleWhatsAppSend}
-                      className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#20bd5a]"
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
                     >
-                      <span>Send via WhatsApp</span>
-                    </button>
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={formState.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-gate"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                    >
+                      Preferred Entry Gate
+                    </label>
+                    <select
+                      id="contact-gate"
+                      name="gate"
+                      value={formState.gate}
+                      onChange={handleChange}
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    >
+                      <option>Khola Entry Gate</option>
+                      <option>Gupti Jetty Gate</option>
+                      <option>Chandbali Route</option>
+                    </select>
                   </div>
 
-                  <p className="text-xs text-forest-dark/70 pt-1">
-                    By submitting, you agree to our{' '}
-                    <Link
-                      to="/cancellation-policy"
-                      className="text-forest font-semibold underline underline-offset-4 hover:text-olive"
+                  <div>
+                    <label
+                      htmlFor="contact-season"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
                     >
-                      Cancellation &amp; Refund Policy
-                    </Link>
-                    .
+                      Travel Window
+                    </label>
+                    <select
+                      id="contact-season"
+                      name="season"
+                      value={formState.season}
+                      onChange={handleChange}
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    >
+                      <option>October – March (Peak Season)</option>
+                      <option>August – October (Bagagahana Heronry)</option>
+                      <option>April (Early Summer Safari)</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Homestay Room Booking Options */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                    >
+                      Phone / WhatsApp
+                    </label>
+                    <input
+                      id="contact-phone"
+                      name="phone"
+                      type="tel"
+                      value={formState.phone}
+                      onChange={handleChange}
+                      placeholder="+91 98765 43210"
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-room"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                    >
+                      Homestay Room Preference
+                    </label>
+                    <select
+                      id="contact-room"
+                      name="roomType"
+                      value={formState.roomType}
+                      onChange={handleChange}
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    >
+                      <option value="VIP Suite">VIP Suite (₹3,500 / night)</option>
+                      <option value="AC Room">AC Room (₹2,200 / night)</option>
+                      <option value="Non-AC Room">Non-AC Room (₹1,500 / night)</option>
+                      <option value="Day Visit Only">No Room Needed (Day Visit Only)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-checkin"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                    >
+                      Check-In Date
+                    </label>
+                    <input
+                      id="contact-checkin"
+                      name="checkIn"
+                      type="date"
+                      value={formState.checkIn}
+                      onChange={handleChange}
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-checkout"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                    >
+                      Check-Out Date
+                    </label>
+                    <input
+                      id="contact-checkout"
+                      name="checkOut"
+                      type="date"
+                      value={formState.checkOut}
+                      onChange={handleChange}
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-guests"
+                      className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                    >
+                      Guests
+                    </label>
+                    <select
+                      id="contact-guests"
+                      name="guests"
+                      value={formState.guests}
+                      onChange={handleChange}
+                      className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                    >
+                      <option value="1">1 Guest</option>
+                      <option value="2">2 Guests</option>
+                      <option value="3">3 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="5+">5+ Guests (Group)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-olive mb-2"
+                  >
+                    Your Questions
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    required
+                    value={formState.message}
+                    onChange={handleChange}
+                    placeholder="Ask about creek boat timings, wildlife zones, or connectivity from Bhubaneswar / Bhadrak..."
+                    className="w-full border border-forest/20 bg-cream-50 px-4 py-3 text-sm text-forest-dark focus:border-forest focus:outline-none"
+                  />
+                </div>
+
+                {errorMsg && (
+                  <p className="text-sm text-red-700 bg-red-50 border border-red-200 px-4 py-2.5">
+                    {errorMsg}
                   </p>
-                </form>
+                )}
+
+                <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                  <Button type="submit" variant="forest" size="lg" disabled={sending}>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <span>{sending ? 'Sending...' : 'Send via Email'}</span>
+                  </Button>
+
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppSend}
+                    className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#20bd5a]"
+                  >
+                    <span>Send via WhatsApp</span>
+                  </button>
+                </div>
+
+                <p className="text-xs text-forest-dark/70 pt-1">
+                  By submitting, you agree to our{' '}
+                  <Link
+                    to="/cancellation-policy"
+                    className="text-forest font-semibold underline underline-offset-4 hover:text-olive"
+                  >
+                    Cancellation &amp; Refund Policy
+                  </Link>
+                  .
+                </p>
+              </form>
             </motion.div>
           </div>
         </Container>
